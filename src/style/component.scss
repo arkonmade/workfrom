@@ -1,0 +1,192 @@
+$dark-color: #101211;
+$black-color: #1f1f1f;
+$primary-color: #3f6f63;
+$white-color: #ffffff;
+$secondary-color: #8c8c8c;
+
+$transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+// ---
+
+.footer {
+  width: 100%;
+  min-height: 320px;
+  position: relative;
+  background: $dark-color;
+  display: flex;
+  padding: 4rem 0 6rem 0;
+  align-items: center;
+
+  .content {
+    gap: 2rem;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    .left_footer {
+      gap: 3rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: start;
+      justify-content: space-between;
+    }
+
+    .logo {
+      display: flex;
+
+      img {
+        width: 9rem;
+      }
+    }
+
+    .greeting_contacts {
+      gap: 1rem;
+      display: flex;
+      flex-direction: column;
+
+      h2 {
+        font-size: 1.5rem;
+        color: $white-color;
+        position: relative;
+        display: flex;
+        gap: 0.3rem;
+      }
+
+      ul {
+        gap: 0.3rem;
+        display: flex;
+        flex-direction: column;
+
+        a {
+          display: flex;
+          color: $primary-color;
+          transition: $transition;
+
+          &:hover {
+            color: $white-color;
+            font-style: italic;
+          }
+        }
+      }
+
+      p {
+        color: $secondary-color;
+        font-size: 1rem;
+      }
+    }
+
+    .socials_footer {
+      gap: 1rem;
+      display: flex;
+      align-items: flex-end;
+      flex-direction: column;
+
+      h3 {
+        font-weight: 500;
+        transition: $transition;
+        color: rgba($white-color, 1);
+
+        &:hover {
+          color: $primary-color;
+          cursor: default;
+        }
+      }
+
+      ul {
+        gap: 0.6rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+
+        a {
+          display: flex;
+          font-size: 1rem;
+          padding: 0.6rem;
+          color: $white-color;
+          border-radius: 0.8rem;
+          transition: $transition;
+          background: $black-color;
+
+          &:hover {
+            background: $primary-color;
+          }
+        }
+      }
+    }
+  }
+}
+
+// ---
+
+.header {
+  top: 0;
+  left: 0;
+  width: 100%;
+  position: fixed;
+  z-index: 999999;
+
+  .content {
+    gap: 3rem;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    position: relative;
+    justify-content: space-between;
+
+    .logo{
+        display: flex;
+        position: relative;
+
+        img{
+            height: 55;
+        }
+    }
+
+    .bar {
+      height: 3.3rem;
+      width: 350px;
+      display: flex;
+      padding: 0.6rem;
+      overflow: hidden;
+      position: relative;
+      border-radius: 2rem;
+      background: $primary-color;
+
+      form {
+        width: 100%;
+        display: flex;
+        position: relative;
+
+        input {
+          width: 100%;
+          height: 100%;
+          outline: none;
+          border: none;
+          font-size: 1.2rem;
+          color: $white-color;
+          transition: $transition;
+          background: transparent;
+        }
+        button {
+          position: relative;
+          display: flex;
+          padding: 0 0.4rem;
+          font-size: 1.2rem;
+          align-items: center;
+          color: rgba($white-color, 0.6);
+        }
+      }
+      .avatar {
+        position: absolute;
+        right: 0.4rem;
+        top: 0.3rem;
+        height: calc(100% - 0.6rem);
+        display: flex;
+        overflow: hidden;
+        border-radius: 2rem;
+        cursor: pointer;
+      }
+    }
+  }
+}
