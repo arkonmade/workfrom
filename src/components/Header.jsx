@@ -15,17 +15,14 @@ const Header = () => {
               <img src={assets.brand.logowhite} alt="WorkFrom" />
             </Link>
             <div className="bar">
-              <form className="search">
-                <button>
-                  <span>
-                    <TbSearch />
-                  </span>
-                </button>
-                <input type="search" name="" id="" />
-              </form>
+              <button>
+                <span>
+                  <TbSearch />
+                </span>
+              </button>
               <div className="avatar">
                 <img
-                  src={`https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=random&color=fff`}
+                  src={`https://ui-avatars.com/api/?name=${encodeURIComponent(username)}&background=8c8c8c&color=fff`}
                   alt={username}
                 />
               </div>
