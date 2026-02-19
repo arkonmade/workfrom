@@ -3,10 +3,12 @@ import { BrowserRouter, Route, Routes } from "react-router-dom";
 import HomeLayout from "./components/Layout";
 import Homepage from "./pages/Homepage";
 import Placeslist from "./pages/Places";
+import { Analytics } from "@vercel/analytics/next";
 
 function App() {
   return (
     <>
+      <Analytics />
       <BrowserRouter>
         <Routes>
           <Route path="" element={<HomeLayout />}>
