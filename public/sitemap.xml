@@ -21,9 +21,5 @@
     <priority>0.8</priority>
   </url>
 
-  <url>
-    <loc>https://workfrom.rw/spot/*</loc>
-    <priority>0.7</priority>
-  </url>
 
 </urlset>
