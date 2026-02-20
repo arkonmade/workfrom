@@ -13,4 +13,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://workfrom.rw/sitemap.xml
+Sitemap: https://workfrom.vercel.app/sitemap.xml
