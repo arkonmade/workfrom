@@ -89,9 +89,13 @@ const Placeslist = () => {
               zoom={13}
               style={{ height: "100vh", width: "100%" }}
             >
-              <TileLayer
+              {/* <TileLayer
                 attribution="&copy; OpenStreetMap contributors"
                 url="https://tiles.stadiamaps.com/tiles/alidade_smooth_dark/{z}/{x}/{y}{r}.png"
+              /> */}
+              <TileLayer
+                attribution="&copy; OpenStreetMap contributors"
+                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
               />
 
               {visibleSpots.map((spot) => (
