@@ -1,4 +1,6 @@
 import "./App.css";
+import "leaflet/dist/leaflet.css";
+
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 import HomeLayout from "./components/Layout";
 import Homepage from "./pages/Homepage";
