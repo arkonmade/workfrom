@@ -6,8 +6,6 @@ import {
   TbChevronLeft,
   TbChevronRight,
   TbCurrentLocation,
-  TbLayout2,
-  TbListDetails,
   TbListSearch,
   TbMap2,
 } from "react-icons/tb";

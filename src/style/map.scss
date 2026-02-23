@@ -1,0 +1,102 @@
+$dark-color: #101211;
+$black-color: #1f1f1f;
+$primary-color: #3f6f63;
+$white-color: #ffffff;
+$secondary-color: #8c8c8c;
+
+$transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+
+.placeslist {
+  width: 100%;
+  position: relative;
+  color: $white-color;
+  background: $black-color;
+
+  .navbar_space {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 5rem;
+    z-index: 9999;
+    background: $black-color;
+    backdrop-filter: blur(1rem);
+  }
+
+  .hero {
+    width: 100%;
+    display: none;
+    z-index: 99999;
+    overflow: hidden;
+    min-height: 260px;
+    position: relative;
+    padding: 9rem 0 5rem 0;
+
+    .bg_image {
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      background: $dark-color;
+
+      display: flex;
+      align-items: center;
+      justify-content: center;
+
+      img {
+        opacity: 0.02;
+      }
+    }
+
+    .content {
+      display: flex;
+      align-items: center;
+    }
+  }
+
+  .places_sec {
+    width: 100%;
+    position: relative;
+    background: $black-color;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+
+    .list_view {
+      flex: 3;
+      margin-left: 14%;
+      position: sticky;
+      top: 5rem;
+
+      overflow-y: auto;
+      padding-right: 10px;
+      height: calc(100vh - 5rem);
+
+      .content {
+        gap: 1rem;
+        display: flex;
+        padding: 1rem 0.3rem;
+        flex-direction: column;
+
+        .card_wrapper.hovered .list_card {
+          background: $dark-color;
+        }
+      }
+
+      &::-webkit-scrollbar {
+        width: 0.3rem;
+        background: rgba($dark-color, 0.3);
+      }
+      &::-webkit-scrollbar-thumb {
+        background: $dark-color;
+      }
+    }
+
+    .map_view {
+      flex: 5;
+      top: 5rem;
+      position: sticky;
+      height: calc(100vh - 5rem);
+    }
+  }
+}

@@ -251,3 +251,103 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
     border-radius: 10px;
   }
 }
+
+// list card
+.Verified_badge {
+  color: $primary-color;
+}
+.list_card {
+  width: 100%;
+  padding: 1rem;
+  position: relative;
+  border-radius: 28px;
+  background: rgba($dark-color, 0.12);
+  gap: 1rem;
+  display: flex;
+  align-items: center;
+  transition: $transition;
+
+  &:hover {
+    background: $dark-color;
+    cursor: pointer;
+  }
+
+  .spot_image {
+    width: 150px;
+    aspect-ratio: 5 / 4;
+    object-fit: cover;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    background: $primary-color;
+
+    img {
+      width: 100%;
+      height: 100%;
+    }
+  }
+  .spot_info {
+    position: relative;
+    gap: 0.3rem;
+    display: flex;
+    flex-direction: column;
+
+    h3 {
+      font-size: 1.1rem;
+      font-weight: bold;
+      color: $white-color;
+      gap: 0.2rem;
+      display: flex;
+      cursor: pointer;
+      user-select: none;
+      flex-wrap: nowrap;
+      align-items: center;
+      transition: $transition;
+
+      &:hover {
+        color: $primary-color;
+      }
+    }
+
+    .spot_loc {
+      margin-top: 0.6rem;
+      display: flex;
+      gap: 0.3rem;
+      cursor: default;
+      font-weight: 400;
+      font-size: 0.8rem;
+      color: rgba($white-color, 0.6);
+    }
+
+    .spot_others {
+      gap: 1rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+
+      .spot_category {
+        gap: 0.3rem;
+        display: flex;
+        cursor: pointer;
+        font-size: 0.8rem;
+        align-items: center;
+        color: $primary-color;
+      }
+      .spot_distance {
+        gap: 0.3rem;
+        display: flex;
+        cursor: default;
+        font-size: 0.8rem;
+        align-items: center;
+        color: rgba($white-color, 0.4);
+      }
+    }
+  }
+  .spot_title {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2; 
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}

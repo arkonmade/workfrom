@@ -3,7 +3,7 @@ import { assets, slugify } from "../assets/assets";
 import { TbActivityHeartbeat, TbMapPin } from "react-icons/tb";
 import { useNavigate } from "react-router-dom";
 
-function getDistanceInKm(lat1, lon1, lat2, lon2) {
+export function getDistanceInKm(lat1, lon1, lat2, lon2) {
   const R = 6371; // Earth radius in km
 
   const toRad = (value) => (value * Math.PI) / 180;
