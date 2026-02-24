@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { assets, slugify } from "@/lib/data";
 import {
   TbCategory2,
@@ -35,9 +36,12 @@ export default function ListSpotCard({
     }
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const userLat = position.coords.latitude;
-        const userLon = position.coords.longitude;
-        const km = getDistanceInKm(userLat, userLon, lat, lon);
+        const km = getDistanceInKm(
+          position.coords.latitude,
+          position.coords.longitude,
+          lat,
+          lon
+        );
         setDistance(km);
       },
       () => {
@@ -46,12 +50,17 @@ export default function ListSpotCard({
     );
   }, [lat, lon]);
 
+  const imageSrc = gallery?.[0] || assets.other.placeholder;
+
   return (
-    <div className="list_card">
+    <div className="list_card" role="article">
       <div className="spot_image" onClick={() => router.push(`/spot/${slug}`)}>
-        <img
-          src={gallery?.[0] || assets.other.placeholder}
-          alt={`WorkFrom_${slug}`}
+        <Image
+          src={imageSrc}
+          alt={`${title} - WorkFrom`}
+          fill
+          sizes="(max-width: 600px) 100vw, 150px"
+          style={{ objectFit: "cover" }}
         />
       </div>
       <div className="spot_info">

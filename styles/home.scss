@@ -210,18 +210,27 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
       .cards_list {
         gap: 0.6rem;
         width: 100%;
-        display: grid;
+        display: flex;
         position: relative;
-        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+
+        &::-webkit-scrollbar {
+          display: none;
+        }
 
         .spotcard {
           gap: 1rem;
-          width: 100%;
+          min-width: 300px;
+          flex: 0 0 300px;
           display: flex;
           padding: 1rem;
           cursor: pointer;
           border-radius: 2rem;
           flex-direction: column;
+          scroll-snap-align: start;
           transition: $transition;
 
           .card_image {
@@ -238,6 +247,7 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
               width: 100%;
               height: 100%;
               transition: $transition;
+              pointer-events: auto;
             }
 
             .badge {

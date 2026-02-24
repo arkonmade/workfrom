@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { assets } from "@/lib/data";
 import {
   IoLogoFacebook,
@@ -11,12 +12,17 @@ import "@/styles/component.scss";
 
 export default function Footer() {
   return (
-    <div className="footer">
+    <footer className="footer">
       <div className="container">
         <div className="content">
           <div className="left_footer">
             <Link className="logo" href="/">
-              <img src={assets.brand.logowhite} alt="WorkFrom Logo" />
+              <Image
+                src={assets.brand.logowhite}
+                alt="WorkFrom Kigali"
+                width={144}
+                height={40}
+              />
             </Link>
             <div className="greeting_contacts">
               <h2>
@@ -35,35 +41,35 @@ export default function Footer() {
                   </Link>
                 </li>
               </ul>
-              <p>&copy; {new Date().getFullYear()}. All right reserved.</p>
+              <p>&copy; {new Date().getFullYear()}. All rights reserved.</p>
             </div>
           </div>
           <div className="socials_footer">
             <h3>/@workfrom</h3>
             <ul>
               <li>
-                <Link href="#">
+                <Link href="#" aria-label="Instagram">
                   <span>
                     <IoLogoInstagram />
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="#">
+                <Link href="#" aria-label="TikTok">
                   <span>
                     <IoLogoTiktok />
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="#">
+                <Link href="#" aria-label="WhatsApp">
                   <span>
                     <IoLogoWhatsapp />
                   </span>
                 </Link>
               </li>
               <li>
-                <Link href="#">
+                <Link href="#" aria-label="Facebook">
                   <span>
                     <IoLogoFacebook />
                   </span>
@@ -73,6 +79,6 @@ export default function Footer() {
           </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
 }

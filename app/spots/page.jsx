@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import Image from "next/image";
 import dynamic from "next/dynamic";
 import { assets, spots } from "@/lib/data";
 import ListSpotCard from "@/components/ListCard";
@@ -9,7 +10,20 @@ import "@/styles/map.scss";
 const MapView = dynamic(() => import("@/components/MapView"), {
   ssr: false,
   loading: () => (
-    <div style={{ height: "100vh", width: "100%", background: "#101211" }} />
+    <div
+      style={{
+        height: "100vh",
+        width: "100%",
+        background: "#101211",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        color: "#8c8c8c",
+        fontSize: "0.9rem",
+      }}
+    >
+      Loading map...
+    </div>
   ),
 });
 
@@ -30,8 +44,14 @@ export default function Placeslist() {
     <div className="placeslist">
       <div className="navbar_space"></div>
       <div className="hero">
-        <div className="bg_image">
-          <img src={assets.other.bg2} alt="" />
+        <div className="bg_image" aria-hidden="true">
+          <Image
+            src={assets.other.bg2}
+            alt=""
+            fill
+            sizes="100vw"
+            style={{ objectFit: "cover", opacity: 0.02 }}
+          />
         </div>
         <div className="container">
           <div className="content">
@@ -45,9 +65,9 @@ export default function Placeslist() {
       <div className="places_sec">
         <div className="list_view">
           <div className="content">
-            {visibleSpots.map((spot, i) => (
+            {visibleSpots.map((spot) => (
               <div
-                key={i}
+                key={spot.id}
                 onMouseEnter={() => setHoveredId(spot.id)}
                 onMouseLeave={() => setHoveredId(null)}
                 className={`card_wrapper ${
@@ -69,7 +89,10 @@ export default function Placeslist() {
             ))}
             {visibleCount < spots.length && (
               <div className="load_more">
-                <button onClick={() => setVisibleCount((prev) => prev + 5)}>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + 5)}
+                >
                   <span>Load More</span>
                 </button>
               </div>

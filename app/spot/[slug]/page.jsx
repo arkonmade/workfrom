@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import { assets, spots } from "@/lib/data";
 import {
@@ -54,9 +55,16 @@ export default async function SpotPage({ params }) {
 
   return (
     <div className="spotpage">
-      <div className="hero">
-        <div className="bg_img">
-          <img src={assets.other.bg2} alt="" />
+      <section className="hero">
+        <div className="bg_img" aria-hidden="true">
+          <Image
+            src={assets.other.bg2}
+            alt=""
+            fill
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+            priority
+          />
         </div>
         <div className="container">
           <div className="content">
@@ -74,8 +82,9 @@ export default async function SpotPage({ params }) {
             )}
           </div>
         </div>
-      </div>
-      <div className="spot_details">
+      </section>
+
+      <section className="spot_details">
         <div className="container">
           <div className="content">
             <div className="left_part">
@@ -89,7 +98,12 @@ export default async function SpotPage({ params }) {
                     <ul>
                       {spot.socials?.instagram && (
                         <li>
-                          <Link href={`https://instagram.com/${spot.socials.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer">
+                          <Link
+                            href={`https://instagram.com/${spot.socials.instagram.replace("@", "")}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Instagram"
+                          >
                             <span>
                               <TbBrandInstagram />
                             </span>
@@ -98,7 +112,12 @@ export default async function SpotPage({ params }) {
                       )}
                       {spot.socials?.tiktok && (
                         <li>
-                          <Link href={`https://tiktok.com/${spot.socials.tiktok}`} target="_blank" rel="noopener noreferrer">
+                          <Link
+                            href={`https://tiktok.com/${spot.socials.tiktok}`}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="TikTok"
+                          >
                             <span>
                               <TbBrandTiktok />
                             </span>
@@ -107,7 +126,12 @@ export default async function SpotPage({ params }) {
                       )}
                       {spot.socials?.facebook && (
                         <li>
-                          <Link href={spot.socials.facebook} target="_blank" rel="noopener noreferrer">
+                          <Link
+                            href={spot.socials.facebook}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            aria-label="Facebook"
+                          >
                             <span>
                               <TbBrandFacebook />
                             </span>
@@ -116,7 +140,12 @@ export default async function SpotPage({ params }) {
                       )}
                     </ul>
                     {spot.socials?.website && (
-                      <Link href={spot.socials.website} className="website" target="_blank" rel="noopener noreferrer">
+                      <Link
+                        href={spot.socials.website}
+                        className="website"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
                         <div className="glow-animation"></div>
                         <span>
                           <TbWorldWww />
@@ -127,7 +156,13 @@ export default async function SpotPage({ params }) {
                   </div>
                   <div className="links_list">
                     <li>
-                      <Link href={spot.contact?.phone ? `tel:${spot.contact.phone}` : "#"}>
+                      <Link
+                        href={
+                          spot.contact?.phone
+                            ? `tel:${spot.contact.phone}`
+                            : "#"
+                        }
+                      >
                         <span className="icon">
                           <TbPhone />
                         </span>
@@ -135,7 +170,13 @@ export default async function SpotPage({ params }) {
                       </Link>
                     </li>
                     <li>
-                      <Link href={spot.contact?.email ? `mailto:${spot.contact.email}` : "#"}>
+                      <Link
+                        href={
+                          spot.contact?.email
+                            ? `mailto:${spot.contact.email}`
+                            : "#"
+                        }
+                      >
                         <span className="icon">
                           <TbMail />
                         </span>
@@ -182,7 +223,7 @@ export default async function SpotPage({ params }) {
             </div>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

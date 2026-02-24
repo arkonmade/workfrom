@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { assets, slugify } from "@/lib/data";
 import { TbActivityHeartbeat, TbMapPin } from "react-icons/tb";
 
@@ -32,32 +33,38 @@ export default function SpotCard({
   verified,
 }) {
   const [distance, setDistance] = useState(null);
-  const [error, setError] = useState(null);
   const slug = slugProp || slugify(title);
   const router = useRouter();
 
   useEffect(() => {
-    if (!navigator.geolocation) {
-      setError("Geolocation not supported");
-      return;
-    }
+    if (!navigator.geolocation) return;
     navigator.geolocation.getCurrentPosition(
       (position) => {
-        const userLat = position.coords.latitude;
-        const userLon = position.coords.longitude;
-        const km = getDistanceInKm(userLat, userLon, lat, lon);
+        const km = getDistanceInKm(
+          position.coords.latitude,
+          position.coords.longitude,
+          lat,
+          lon
+        );
         setDistance(km);
       },
-      () => {
-        setError("Location permission denied");
-      }
+      () => {}
     );
   }, [lat, lon]);
 
+  const imageSrc = gallery?.[0] || assets.other.placeholder;
+  const isExternal = imageSrc.startsWith("http");
+
   return (
-    <div className="spotcard">
+    <div className="spotcard" role="article">
       <div className="card_image" onClick={() => router.push(`/spot/${slug}`)}>
-        <img src={gallery?.[0] || assets.other.placeholder} alt={title} />
+        <Image
+          src={imageSrc}
+          alt={title}
+          fill
+          sizes="(max-width: 600px) 100vw, 350px"
+          style={{ objectFit: "cover" }}
+        />
         <span className="badge">
           {cost?.entry || (cost?.min_spend > 0 ? "Paid" : "Free")}
         </span>

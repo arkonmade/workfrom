@@ -1,27 +1,36 @@
 import Link from "next/link";
+import Image from "next/image";
 import { assets, spots } from "@/lib/data";
 import {
-  TbChevronLeft,
-  TbChevronRight,
   TbCurrentLocation,
   TbListSearch,
   TbMap2,
 } from "react-icons/tb";
 import SpotCard from "@/components/Card";
+import CardScroller from "@/components/CardScroller";
 import "@/styles/home.scss";
 
 export default function Homepage() {
+  const featuredSpots = spots.filter((n) => n.featured);
+
   return (
     <div className="homepage">
-      <div className="hero">
-        <div className="bg_img">
-          <img src={assets.other.bg2} alt="" />
+      <section className="hero">
+        <div className="bg_img" aria-hidden="true">
+          <Image
+            src={assets.other.bg2}
+            alt=""
+            fill
+            sizes="100vw"
+            style={{ objectFit: "cover" }}
+            priority
+          />
         </div>
         <div className="container">
           <div className="content">
             <div className="hero_text">
               <p>Where can you work from today in Kigali?</p>
-              <h2>
+              <h2 className="text-balance">
                 Discover work-friendly spaces in Kigali. Fast WiFi, Reliable
                 Power, and Quiet vibes.
               </h2>
@@ -33,15 +42,15 @@ export default function Homepage() {
                   <span>View Spots</span>
                   <span className="glow-animation"></span>
                 </Link>
-                <Link href="#" className="recommend">
+                <Link href="/spots" className="recommend">
                   <span>Recommend place</span>
                 </Link>
               </div>
             </div>
           </div>
         </div>
-      </div>
-      <div className="home_list">
+      </section>
+      <section className="home_list" aria-label="Featured spots">
         <div className="container">
           <div className="content">
             <div className="sec_actions">
@@ -61,40 +70,26 @@ export default function Homepage() {
                   <span>Near Me</span>
                 </li>
               </ul>
-              <div className="view">
-                <li>
-                  <span>
-                    <TbChevronLeft />
-                  </span>
-                </li>
-                <li className="active">
-                  <span>
-                    <TbChevronRight />
-                  </span>
-                </li>
-              </div>
             </div>
-            <div className="cards_list">
-              {spots
-                .filter((n) => n.featured)
-                .map((place, i) => (
-                  <SpotCard
-                    key={i}
-                    lon={place.location.longitude}
-                    lat={place.location.latitude}
-                    verified={place.isVerified}
-                    location={place.location}
-                    gallery={place.gallery}
-                    title={place.name}
-                    slug={place.slug}
-                    cost={place.cost}
-                    type={place.type}
-                  />
-                ))}
-            </div>
+            <CardScroller>
+              {featuredSpots.map((place) => (
+                <SpotCard
+                  key={place.id}
+                  lon={place.location.longitude}
+                  lat={place.location.latitude}
+                  verified={place.isVerified}
+                  location={place.location}
+                  gallery={place.gallery}
+                  title={place.name}
+                  slug={place.slug}
+                  cost={place.cost}
+                  type={place.type}
+                />
+              ))}
+            </CardScroller>
           </div>
         </div>
-      </div>
+      </section>
     </div>
   );
 }

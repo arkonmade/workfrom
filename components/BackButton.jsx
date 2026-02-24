@@ -6,8 +6,16 @@ import { TbArrowNarrowLeft } from "react-icons/tb";
 export default function BackButton() {
   const router = useRouter();
 
+  const handleBack = () => {
+    if (typeof window !== "undefined" && window.history.length > 1) {
+      router.back();
+    } else {
+      router.push("/");
+    }
+  };
+
   return (
-    <button onClick={() => router.back()} className="back">
+    <button type="button" onClick={handleBack} className="back" aria-label="Go back">
       <span className="icon">
         <TbArrowNarrowLeft />
       </span>
