@@ -1,11 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { assets, slugify, spots } from "@/lib/data";
+import { assets, spots } from "@/lib/data";
 import {
   TbBrandFacebook,
   TbBrandInstagram,
   TbBrandTiktok,
-  TbLocation,
   TbMail,
   TbMapPinPin,
   TbPhone,
@@ -88,35 +87,43 @@ export default async function SpotPage({ params }) {
                 <div className="links_card">
                   <div className="links_head">
                     <ul>
-                      <li>
-                        <Link href="#">
-                          <span>
-                            <TbBrandInstagram />
-                          </span>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link href="#">
-                          <span>
-                            <TbBrandTiktok />
-                          </span>
-                        </Link>
-                      </li>
-                      <li>
-                        <Link href="#">
-                          <span>
-                            <TbBrandFacebook />
-                          </span>
-                        </Link>
-                      </li>
+                      {spot.socials?.instagram && (
+                        <li>
+                          <Link href={`https://instagram.com/${spot.socials.instagram.replace("@", "")}`} target="_blank" rel="noopener noreferrer">
+                            <span>
+                              <TbBrandInstagram />
+                            </span>
+                          </Link>
+                        </li>
+                      )}
+                      {spot.socials?.tiktok && (
+                        <li>
+                          <Link href={`https://tiktok.com/${spot.socials.tiktok}`} target="_blank" rel="noopener noreferrer">
+                            <span>
+                              <TbBrandTiktok />
+                            </span>
+                          </Link>
+                        </li>
+                      )}
+                      {spot.socials?.facebook && (
+                        <li>
+                          <Link href={spot.socials.facebook} target="_blank" rel="noopener noreferrer">
+                            <span>
+                              <TbBrandFacebook />
+                            </span>
+                          </Link>
+                        </li>
+                      )}
                     </ul>
-                    <Link href="#" className="website">
-                      <div className="glow-animation"></div>
-                      <span>
-                        <TbWorldWww />
-                      </span>
-                      <span>Visit website</span>
-                    </Link>
+                    {spot.socials?.website && (
+                      <Link href={spot.socials.website} className="website" target="_blank" rel="noopener noreferrer">
+                        <div className="glow-animation"></div>
+                        <span>
+                          <TbWorldWww />
+                        </span>
+                        <span>Visit website</span>
+                      </Link>
+                    )}
                   </div>
                   <div className="links_list">
                     <li>

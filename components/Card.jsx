@@ -25,6 +25,7 @@ export default function SpotCard({
   lon,
   gallery,
   title,
+  slug: slugProp,
   location,
   cost,
   type,
@@ -32,7 +33,7 @@ export default function SpotCard({
 }) {
   const [distance, setDistance] = useState(null);
   const [error, setError] = useState(null);
-  const slug = slugify(title);
+  const slug = slugProp || slugify(title);
   const router = useRouter();
 
   useEffect(() => {
@@ -58,7 +59,7 @@ export default function SpotCard({
       <div className="card_image" onClick={() => router.push(`/spot/${slug}`)}>
         <img src={gallery?.[0] || assets.other.placeholder} alt={title} />
         <span className="badge">
-          {cost?.entry || (cost.min_spend > 0 ? "Paid" : "Free")}
+          {cost?.entry || (cost?.min_spend > 0 ? "Paid" : "Free")}
         </span>
       </div>
       <div className="card_info">

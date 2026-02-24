@@ -136,5 +136,44 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
       position: sticky;
       height: calc(100vh - 5rem);
     }
+
+    @media (max-width: 900px) {
+      flex-direction: column;
+
+      .list_view {
+        flex: none;
+        width: 100%;
+        margin-left: 0;
+        position: relative;
+        top: 0;
+        height: auto;
+        max-height: none;
+        overflow-y: visible;
+        padding: 0 1rem;
+      }
+
+      .map_view {
+        flex: none;
+        width: 100%;
+        position: relative;
+        top: 0;
+        height: 50vh;
+        order: -1;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .list_view {
+        padding: 0 0.5rem;
+
+        .content {
+          gap: 0.6rem;
+        }
+      }
+
+      .map_view {
+        height: 40vh;
+      }
+    }
   }
 }

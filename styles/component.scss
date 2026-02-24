@@ -350,4 +350,15 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
     -webkit-box-orient: vertical;
     overflow: hidden;
   }
+
+  @media (max-width: 600px) {
+    flex-direction: column;
+    border-radius: 1.5rem;
+
+    .spot_image {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 1rem;
+    }
+  }
 }

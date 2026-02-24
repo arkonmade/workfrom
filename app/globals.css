@@ -96,6 +96,12 @@ input[type="search"]::-webkit-search-results-decoration {
   position: relative;
 }
 
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+}
+
 .spark {
   width: 2rem;
   height: 2rem;

@@ -286,4 +286,26 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
       }
     }
   }
+
+  @media (max-width: 600px) {
+    .hero .content {
+      padding: 6rem 0 2rem 0;
+
+      h2 {
+        font-size: 1.2rem;
+      }
+    }
+
+    .spot_details {
+      padding: 2rem 0;
+
+      .content {
+        gap: 1.5rem;
+
+        .left_part .gallery_items {
+          margin-bottom: 1rem;
+        }
+      }
+    }
+  }
 }

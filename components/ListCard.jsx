@@ -17,6 +17,7 @@ export default function ListSpotCard({
   lat,
   lon,
   title,
+  slug: slugProp,
   location,
   cost,
   type,
@@ -25,7 +26,7 @@ export default function ListSpotCard({
   const [distance, setDistance] = useState(null);
   const [error, setError] = useState(null);
   const router = useRouter();
-  const slug = slugify(title);
+  const slug = slugProp || slugify(title);
 
   useEffect(() => {
     if (!navigator.geolocation) {
