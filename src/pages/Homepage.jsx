@@ -1,7 +1,7 @@
 import "./../style/home.scss";
 
 import { assets, spots } from "../assets/assets";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import {
   TbChevronLeft,
   TbChevronRight,
@@ -12,6 +12,8 @@ import {
 import SpotCard from "../components/Card";
 
 const Homepage = () => {
+  const navigate = useNavigate();
+
   return (
     <>
       <div className="homepage">
@@ -48,7 +50,7 @@ const Homepage = () => {
             <div className="content">
               <div className="sec_actions">
                 <ul>
-                  <li className="all">
+                  <li onClick={() => navigate("/spots")} className="all">
                     <span>
                       <TbListSearch />
                     </span>

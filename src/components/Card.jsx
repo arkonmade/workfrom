@@ -102,9 +102,9 @@ const SpotCard = ({
           <span className="distance">
             {distance && <p>{distance.toFixed(1)} km away</p>}
 
-            {error && <p style={{ color: "red" }}>{error}</p>}
+            {/* {error && <p style={{ color: "red" }}>{error}</p>}
 
-            {!distance && !error && <p>Calculating distance...</p>}
+            {!distance && !error && <p>Calculating distance...</p>} */}
           </span>
         </div>
       </div>

@@ -7,12 +7,14 @@ import Homepage from "./pages/Homepage";
 import Placeslist from "./pages/Places";
 import { Analytics } from "@vercel/analytics/react";
 import SpotPage from "./pages/Spot";
+import ScrollToTop from "./components/ScrollToTop";
 
 function App() {
   return (
     <>
       <Analytics />
       <BrowserRouter>
+        <ScrollToTop />
         <Routes>
           <Route path="" element={<HomeLayout />}>
             <Route index element={<Homepage />} />

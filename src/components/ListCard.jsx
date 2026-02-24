@@ -45,6 +45,7 @@ const ListSpotCard = ({
   }, [lat, lon]);
 
   const navigate = useNavigate();
+  const slug = slugify(title)
 
   return (
     <>

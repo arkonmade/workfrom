@@ -1,7 +1,8 @@
 import React from "react";
-import { Link, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { assets, slugify, spots } from "../assets/assets";
 import {
+  TbArrowNarrowLeft,
   TbBrandFacebook,
   TbBrandInstagram,
   TbBrandTiktok,
@@ -18,6 +19,7 @@ import "./../style/spot.scss";
 
 const SpotPage = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
 
   const spot = spots.find((s) => slugify(s.name) === slug);
 
@@ -32,6 +34,12 @@ const SpotPage = () => {
           </div>
           <div className="container">
             <div className="content">
+              <button onClick={() => navigate(-1)} className="back">
+                <span className="icon">
+                  <TbArrowNarrowLeft/>
+                </span>
+                <span>Go Back</span>
+              </button>
               <p>{spot.teaser}</p>
               <h2>{spot.name}</h2>
               {spot.isVerified ? (

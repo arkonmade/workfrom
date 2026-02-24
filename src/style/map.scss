@@ -81,6 +81,44 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
         .card_wrapper.hovered .list_card {
           background: $dark-color;
         }
+
+        .load_more {
+          display: flex;
+
+          button {
+            display: flex;
+            cursor: pointer;
+            font-size: 1.1rem;
+            padding: 0.6rem 0;
+            color: $white-color;
+            position: relative;
+
+            &::before {
+              content: "";
+              position: absolute;
+              left: 0;
+              bottom: 0;
+              width: 100%;
+              height: 0.1rem;
+              border-radius: 1rem;
+              transform-origin: left;
+              transform: scaleX(0.3);
+              text-shadow: 0 1px 0 red;
+              background: $secondary-color;
+              transition: transform 1s ease-in-out;
+            }
+
+            &:hover {
+              color: $secondary-color;
+              padding-right: 1rem;
+
+              &::before {
+                transform: scaleX(1);
+                transform-origin: left;
+              }
+            }
+          }
+        }
       }
 
       &::-webkit-scrollbar {
