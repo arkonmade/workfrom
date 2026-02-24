@@ -1,5 +1,5 @@
 import { Bricolage_Grotesque } from "next/font/google";
-import { Analytics } from "@vercel/analytics/react";
+import { Analytics } from "@vercel/analytics/next";
 import Script from "next/script";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";

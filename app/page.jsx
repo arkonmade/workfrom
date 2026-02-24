@@ -7,7 +7,7 @@ import {
   TbMap2,
 } from "react-icons/tb";
 import SpotCard from "@/components/Card";
-import CardScroller from "@/components/CardScroller";
+import { ScrollProvider, ScrollButtons, ScrollContainer } from "@/components/CardScroller";
 import "@/styles/home.scss";
 
 export default function Homepage() {
@@ -52,42 +52,45 @@ export default function Homepage() {
       </section>
       <section className="home_list" aria-label="Featured spots">
         <div className="container">
-          <div className="content">
-            <div className="sec_actions">
-              <ul>
-                <li className="all">
-                  <Link href="/spots" style={{ gap: "0.4rem", color: "inherit" }}>
+          <ScrollProvider>
+            <div className="content">
+              <div className="sec_actions">
+                <ul>
+                  <li className="all">
+                    <Link href="/spots" style={{ gap: "0.4rem", color: "inherit" }}>
+                      <span>
+                        <TbListSearch />
+                      </span>
+                      <span>View all</span>
+                    </Link>
+                  </li>
+                  <li className="near">
                     <span>
-                      <TbListSearch />
+                      <TbCurrentLocation />
                     </span>
-                    <span>View all</span>
-                  </Link>
-                </li>
-                <li className="near">
-                  <span>
-                    <TbCurrentLocation />
-                  </span>
-                  <span>Near Me</span>
-                </li>
-              </ul>
+                    <span>Near Me</span>
+                  </li>
+                </ul>
+                <ScrollButtons />
+              </div>
+              <ScrollContainer>
+                {featuredSpots.map((place) => (
+                  <SpotCard
+                    key={place.id}
+                    lon={place.location.longitude}
+                    lat={place.location.latitude}
+                    verified={place.isVerified}
+                    location={place.location}
+                    gallery={place.gallery}
+                    title={place.name}
+                    slug={place.slug}
+                    cost={place.cost}
+                    type={place.type}
+                  />
+                ))}
+              </ScrollContainer>
             </div>
-            <CardScroller>
-              {featuredSpots.map((place) => (
-                <SpotCard
-                  key={place.id}
-                  lon={place.location.longitude}
-                  lat={place.location.latitude}
-                  verified={place.isVerified}
-                  location={place.location}
-                  gallery={place.gallery}
-                  title={place.name}
-                  slug={place.slug}
-                  cost={place.cost}
-                  type={place.type}
-                />
-              ))}
-            </CardScroller>
-          </div>
+          </ScrollProvider>
         </div>
       </section>
     </div>

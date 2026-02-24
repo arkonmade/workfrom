@@ -1,15 +1,27 @@
 "use client";
 
-import { useRef, useCallback } from "react";
+import { useRef, useCallback, createContext, useContext } from "react";
 import { TbChevronLeft, TbChevronRight } from "react-icons/tb";
 
-export function ScrollButtons({ scrollRef }) {
+const ScrollContext = createContext(null);
+
+export function ScrollProvider({ children }) {
+  const scrollRef = useRef(null);
+  return (
+    <ScrollContext.Provider value={scrollRef}>
+      {children}
+    </ScrollContext.Provider>
+  );
+}
+
+export function ScrollButtons() {
+  const scrollRef = useContext(ScrollContext);
+
   const scroll = useCallback(
     (direction) => {
       if (!scrollRef?.current) return;
-      const scrollAmount = 340;
       scrollRef.current.scrollBy({
-        left: direction === "left" ? -scrollAmount : scrollAmount,
+        left: direction === "left" ? -340 : 340,
         behavior: "smooth",
       });
     },
@@ -23,6 +35,7 @@ export function ScrollButtons({ scrollRef }) {
         role="button"
         aria-label="Scroll left"
         tabIndex={0}
+        onKeyDown={(e) => e.key === "Enter" && scroll("left")}
       >
         <span>
           <TbChevronLeft />
@@ -34,6 +47,7 @@ export function ScrollButtons({ scrollRef }) {
         role="button"
         aria-label="Scroll right"
         tabIndex={0}
+        onKeyDown={(e) => e.key === "Enter" && scroll("right")}
       >
         <span>
           <TbChevronRight />
@@ -43,21 +57,11 @@ export function ScrollButtons({ scrollRef }) {
   );
 }
 
-export function ScrollContainer({ scrollRef, children }) {
+export function ScrollContainer({ children }) {
+  const scrollRef = useContext(ScrollContext);
   return (
     <div className="cards_list" ref={scrollRef}>
       {children}
     </div>
-  );
-}
-
-export default function CardScroller({ children }) {
-  const scrollRef = useRef(null);
-
-  return (
-    <>
-      <ScrollButtons scrollRef={scrollRef} />
-      <ScrollContainer scrollRef={scrollRef}>{children}</ScrollContainer>
-    </>
   );
 }
