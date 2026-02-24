@@ -1,17 +1,16 @@
-import React from "react";
-import { Link } from "react-router-dom";
-import { assets } from "../assets/assets";
+import Link from "next/link";
+import { assets } from "@/lib/data";
 import { TbSearch } from "react-icons/tb";
 
 const username = "Victor Iwm.";
 
-const Header = () => {
+export default function Header() {
   return (
     <div>
       <div className="header">
         <div className="container">
           <div className="content">
-            <Link to={"/"} className="logo">
+            <Link href="/" className="logo">
               <img src={assets.brand.logowhite} alt="WorkFrom" />
             </Link>
             <div className="bar">
@@ -32,6 +31,4 @@ const Header = () => {
       </div>
     </div>
   );
-};
-
-export default Header;
+}

@@ -1,9 +1,41 @@
+@font-face {
+  font-family: "ApfelGrotezk";
+  src:
+    url("/fonts/ApfelGrotezk-Regular.woff2") format("woff2"),
+    url("/fonts/ApfelGrotezk-Regular.woff") format("woff"),
+    url("/fonts/ApfelGrotezk-Regular.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   --dark-color: #101211;
   --black-color: #1f1f1f;
   --primary-color: #3f6f63;
   --white-color: #ffffff;
   --secondary-color: #8c8c8c;
+}
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html,
+body {
+  background: #1f1f1f;
+  color: white;
+  font-variation-settings: "wdth" 100;
+  font-optical-sizing: auto;
+  font-style: normal;
 }
 
 ::selection {
@@ -56,8 +88,6 @@ input[type="search"]::-webkit-search-results-decoration {
   display: none;
 }
 
-
-
 /* REUSABLE */
 .container {
   width: 80%;
@@ -102,24 +132,7 @@ input[type="search"]::-webkit-search-results-decoration {
   animation: lightpass 3s linear infinite;
 }
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 /* ANIMATIONS */
-
 @keyframes spin {
   from {
     transform: rotate(0deg);
