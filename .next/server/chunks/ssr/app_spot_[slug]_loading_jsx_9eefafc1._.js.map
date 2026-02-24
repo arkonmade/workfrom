@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/iwmvi/Desktop/arkon/projects/workfrom/app/spot/%5Bslug%5D/loading.jsx"],"sourcesContent":["export default function SpotLoading() {\r\n  return (\r\n    <div\r\n      style={{\r\n        minHeight: \"100vh\",\r\n        display: \"flex\",\r\n        alignItems: \"center\",\r\n        justifyContent: \"center\",\r\n        background: \"#1f1f1f\",\r\n        gap: \"0.8rem\",\r\n        flexDirection: \"column\",\r\n      }}\r\n    >\r\n      <div\r\n        style={{\r\n          width: \"2rem\",\r\n          height: \"2rem\",\r\n          borderRadius: \"50%\",\r\n          border: \"3px solid #101211\",\r\n          borderTopColor: \"#3f6f63\",\r\n          animation: \"spin 0.8s linear infinite\",\r\n        }}\r\n      />\r\n      <span style={{ color: \"#8c8c8c\", fontSize: \"0.85rem\" }}>\r\n        Loading spot details...\r\n      </span>\r\n    </div>\r\n  );\r\n}\r\n"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACtB,qBACE,8OAAC;QACC,OAAO;YACL,WAAW;YACX,SAAS;YACT,YAAY;YACZ,gBAAgB;YAChB,YAAY;YACZ,KAAK;YACL,eAAe;QACjB;;0BAEA,8OAAC;gBACC,OAAO;oBACL,OAAO;oBACP,QAAQ;oBACR,cAAc;oBACd,QAAQ;oBACR,gBAAgB;oBAChB,WAAW;gBACb;;;;;;0BAEF,8OAAC;gBAAK,OAAO;oBAAE,OAAO;oBAAW,UAAU;gBAAU;0BAAG;;;;;;;;;;;;AAK9D","debugId":null}}]
+}

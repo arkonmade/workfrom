@@ -1,0 +1,344 @@
+/* [project]/styles/home.scss.css [app-client] (css) */
+.homepage {
+  width: 100%;
+  position: relative;
+}
+
+.homepage .hero {
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  min-height: 560px;
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage .hero .bg_img {
+  opacity: .06;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+}
+
+.homepage .hero .bg_img img {
+  width: 100%;
+  height: 100%;
+}
+
+.homepage .hero .bg_img:before {
+  content: "";
+  background: rgba(16, 18, 17, .98);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.homepage .hero {
+  justify-content: center;
+  align-items: center;
+  display: flex;
+}
+
+.homepage .hero .content {
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  padding: 12rem 0 4rem;
+  display: flex;
+  position: relative;
+}
+
+.homepage .hero .content .hero_text {
+  flex-direction: column;
+  gap: .6rem;
+  max-width: 640px;
+  display: flex;
+}
+
+.homepage .hero .content .hero_text p {
+  color: #8c8c8c;
+  font-size: 21px;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .homepage .hero .content .hero_text p {
+    font-size: 1.2rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .homepage .hero .content .hero_text p {
+    display: none;
+  }
+}
+
+.homepage .hero .content .hero_text h2 {
+  color: #fff;
+  margin-bottom: 1rem;
+  font-size: 2rem;
+  font-weight: 900;
+}
+
+@media (max-width: 600px) {
+  .homepage .hero .content .hero_text h2 {
+    font-size: 1.5rem;
+  }
+}
+
+@media (max-width: 420px) {
+  .homepage .hero .content .hero_text h2 {
+    font-weight: 600;
+  }
+}
+
+.homepage .hero .content .hero_text .hero_btns {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+.homepage .hero .content .hero_text .hero_btns a {
+  gap: .6rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+  display: flex;
+}
+
+.homepage .hero .content .hero_text .hero_btns a.btn {
+  background: #3f6f63;
+  border-radius: 2rem;
+  padding: 1rem;
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage .hero .content .hero_text .hero_btns a.btn:hover {
+  background: #1f1f1f;
+}
+
+.homepage .hero .content .hero_text .hero_btns a.recommend {
+  color: #3f6f63;
+}
+
+.homepage .hero .content .hero_text .hero_btns a.recommend:hover {
+  color: #8c8c8c;
+}
+
+@media (max-width: 450px) {
+  .homepage .hero .content .hero_text .hero_btns a.recommend {
+    display: none;
+  }
+}
+
+.homepage .home_list {
+  background: #1f1f1f;
+  width: 100%;
+  padding: 6rem 0;
+  position: relative;
+}
+
+.homepage .home_list .content {
+  flex-direction: column;
+  gap: 3rem;
+  display: flex;
+  position: relative;
+}
+
+.homepage .home_list .content .sec_actions {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  width: 100%;
+  display: flex;
+  position: relative;
+}
+
+.homepage .home_list .content .sec_actions ul {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem;
+  display: flex;
+}
+
+.homepage .home_list .content .sec_actions ul li {
+  cursor: pointer;
+  border-radius: 1.2rem;
+  align-items: center;
+  gap: .4rem;
+  padding: 1rem;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+  display: flex;
+  position: relative;
+}
+
+.homepage .home_list .content .sec_actions ul li span {
+  display: flex;
+}
+
+.homepage .home_list .content .sec_actions ul li.all {
+  background: #3f6f63;
+}
+
+.homepage .home_list .content .sec_actions ul li.near {
+  background: rgba(16, 18, 17, .3);
+}
+
+.homepage .home_list .content .sec_actions .view {
+  background: #101211;
+  border-radius: 1.2rem;
+  align-items: center;
+  gap: .3rem;
+  height: 3.3rem;
+  padding: .3rem;
+  display: flex;
+  overflow: hidden;
+}
+
+.homepage .home_list .content .sec_actions .view li {
+  cursor: pointer;
+  border-radius: 1rem;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 100%;
+  font-size: 1.5rem;
+  display: flex;
+}
+
+.homepage .home_list .content .sec_actions .view li.active {
+  background: #3f6f63;
+}
+
+.homepage .home_list .content .cards_list {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  gap: .6rem;
+  width: 100%;
+  display: flex;
+  position: relative;
+  overflow-x: auto;
+}
+
+.homepage .home_list .content .cards_list::-webkit-scrollbar {
+  display: none;
+}
+
+.homepage .home_list .content .cards_list .spotcard {
+  cursor: pointer;
+  scroll-snap-align: start;
+  border-radius: 2rem;
+  flex-direction: column;
+  flex: 0 0 300px;
+  gap: 1rem;
+  min-width: 300px;
+  padding: 1rem;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+  display: flex;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_image {
+  background: #101211;
+  border-radius: 1rem;
+  width: 100%;
+  height: 10rem;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_image img {
+  pointer-events: auto;
+  width: 100%;
+  height: 100%;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_image .badge {
+  color: #101211;
+  background: #8c8c8c;
+  border-radius: 1rem;
+  padding: .3rem .6rem;
+  font-size: .7rem;
+  font-weight: 500;
+  position: absolute;
+  top: .6rem;
+  left: .6rem;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_image:hover img {
+  transform: scale(1.1);
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info {
+  flex-direction: column;
+  gap: .6rem;
+  display: flex;
+  position: relative;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info h2 {
+  color: #fff;
+  font-size: 1.2rem;
+  font-weight: 600;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info h2:hover {
+  color: #8c8c8c;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info .distance {
+  cursor: default;
+  color: #3f6f63;
+  font-size: .7rem;
+  position: absolute;
+  top: .4rem;
+  right: 0;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info .card_info_loc {
+  flex-wrap: wrap;
+  gap: 1rem;
+  display: flex;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info .card_info_loc .item {
+  color: #8c8c8c;
+  align-items: center;
+  gap: .3rem;
+  font-size: .8rem;
+  display: flex;
+}
+
+.homepage .home_list .content .cards_list .spotcard .card_info .card_info_loc .item.type {
+  background: #101211;
+  border-radius: 1rem;
+  gap: .2rem;
+  padding: .2rem .4rem;
+}
+
+.homepage .home_list .content .cards_list .spotcard:hover {
+  background: #101211;
+}
+
+img {
+  pointer-events: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+}
+
+/*# sourceMappingURL=styles_home_scss_cdcc7fa8.css.map*/

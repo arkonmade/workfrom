@@ -1,0 +1,318 @@
+/* [project]/styles/spot.scss.css [app-client] (css) */
+.spotpage {
+  background: #1f1f1f;
+  width: 100%;
+  position: relative;
+}
+
+.spotpage .hero {
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: -moz-fit-content;
+  height: fit-content;
+  min-height: 360px;
+  display: flex;
+  position: relative;
+}
+
+.spotpage .hero .bg_img {
+  opacity: .06;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  position: absolute;
+}
+
+.spotpage .hero .bg_img img {
+  width: 100%;
+  height: 100%;
+}
+
+.spotpage .hero .bg_img:before {
+  content: "";
+  background: rgba(16, 18, 17, .98);
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.spotpage .hero .content {
+  max-width: 480px;
+  padding: 8rem 0 3rem;
+  position: relative;
+}
+
+.spotpage .hero .content button.back {
+  cursor: pointer;
+  color: #fff;
+  border-radius: 1rem;
+  align-items: center;
+  gap: .3rem;
+  margin-bottom: 1rem;
+  padding: .6rem;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+  display: flex;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 0 2px 1px #8c8c8c;
+}
+
+.spotpage .hero .content button.back:before {
+  content: "";
+  transform-origin: 100%;
+  background: #8c8c8c;
+  width: 100%;
+  height: 100%;
+  transition: transform 1s ease-in-out;
+  position: absolute;
+  top: 0;
+  left: 0;
+  transform: scaleX(0);
+}
+
+.spotpage .hero .content button.back:hover {
+  color: #1f1f1f;
+}
+
+.spotpage .hero .content button.back:hover span {
+  position: relative;
+}
+
+.spotpage .hero .content button.back:hover:before {
+  transform-origin: 0;
+  transform: scaleX(1);
+}
+
+.spotpage .hero .content p {
+  color: #8c8c8c;
+  margin-bottom: .3rem;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+
+.spotpage .hero .content h2 {
+  color: #fff;
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+}
+
+.spotpage .hero .content .badge {
+  cursor: pointer;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+  user-select: none;
+  background: rgba(63, 111, 99, .3);
+  border-radius: 1.2rem;
+  align-items: center;
+  gap: .3rem;
+  width: -moz-fit-content;
+  width: fit-content;
+  height: 3rem;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-weight: 500;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotpage .spot_details {
+  background: #1f1f1f;
+  width: 100%;
+  padding: 4rem 0;
+  position: relative;
+}
+
+.spotpage .spot_details .content {
+  gap: 2rem;
+  width: 100%;
+  display: flex;
+}
+
+@media (max-width: 780px) {
+  .spotpage .spot_details .content {
+    flex-direction: column-reverse;
+  }
+}
+
+.spotpage .spot_details .content .left_part {
+  flex: 4;
+  width: 100%;
+  position: relative;
+}
+
+.spotpage .spot_details .content .left_part .gallery_items {
+  width: 100%;
+  margin-bottom: 2rem;
+  position: relative;
+}
+
+.spotpage .spot_details .content .left_part .left_info {
+  flex-direction: column;
+  gap: 2rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card {
+  background: #101211;
+  border-radius: 1rem;
+  flex-direction: column;
+  gap: 1rem;
+  width: 100%;
+  padding: 1rem;
+  display: flex;
+  position: relative;
+  overflow: hidden;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_head {
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 3rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_head ul {
+  gap: .6rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_head ul a {
+  color: #fff;
+  background: rgba(63, 111, 99, .3);
+  border-radius: 1rem;
+  padding: .6rem;
+  font-size: 1.1rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_head .website {
+  background: #3f6f63;
+  border-radius: 1rem;
+  gap: .3rem;
+  padding: .6rem 1rem;
+  transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_head .website:hover {
+  background: rgba(63, 111, 99, .3);
+  position: relative;
+  overflow: hidden;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_list {
+  flex-direction: column;
+  gap: 1rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_list a {
+  align-items: center;
+  gap: .6rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .left_part .left_info .links_card .links_list a .icon {
+  background: #3f6f63;
+  border-radius: .6rem;
+  padding: .4rem;
+  font-size: 1rem;
+}
+
+.spotpage .spot_details .content .right_part {
+  flex-direction: column;
+  flex: 5;
+  gap: 2rem;
+  width: 100%;
+  padding-top: 1rem;
+  display: flex;
+  position: relative;
+}
+
+.spotpage .spot_details .content .right_part .info_descr {
+  flex-direction: column;
+  gap: .3rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .right_part .info_descr h2 {
+  color: #fff;
+  font-size: 1.5rem;
+}
+
+.spotpage .spot_details .content .right_part .info_descr .info_loc {
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .6rem;
+  font-size: .8rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .right_part .info_descr .info_loc .item_loc {
+  color: #8c8c8c;
+  align-items: center;
+  gap: .3rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .right_part .info_descr .info_loc .item_best {
+  color: #8c8c8c;
+  background: #101211;
+  border-radius: 1rem;
+  padding: .2rem .6rem;
+  font-size: .6rem;
+  box-shadow: 0 0 1px #8c8c8c;
+}
+
+.spotpage .spot_details .content .right_part .info_descr h3 {
+  color: #fff;
+  margin-top: 1rem;
+  font-size: 1.2rem;
+  font-weight: 500;
+}
+
+.spotpage .spot_details .content .right_part .info_descr p {
+  color: rgba(255, 255, 255, .8);
+  margin: .3rem 0;
+  font-size: 1rem;
+}
+
+.spotpage .spot_details .content .right_part .spot_map {
+  opacity: .8;
+  border-radius: 2rem;
+  width: 100%;
+  height: 100%;
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+  overflow: hidden;
+}
+
+@media (max-width: 600px) {
+  .spotpage .hero .content {
+    padding: 6rem 0 2rem;
+  }
+
+  .spotpage .hero .content h2 {
+    font-size: 1.2rem;
+  }
+
+  .spotpage .spot_details {
+    padding: 2rem 0;
+  }
+
+  .spotpage .spot_details .content {
+    gap: 1.5rem;
+  }
+
+  .spotpage .spot_details .content .left_part .gallery_items {
+    margin-bottom: 1rem;
+  }
+}
+
+/*# sourceMappingURL=styles_spot_scss_636217a1.css.map*/

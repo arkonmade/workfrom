@@ -58,7 +58,7 @@ export default async function SpotPage({ params }) {
       <section className="hero">
         <div className="bg_img" aria-hidden="true">
           <Image
-            src={assets.other.bg2}
+            src={ spot.gallery[0] || assets.other.bg2}
             alt=""
             fill
             sizes="100vw"

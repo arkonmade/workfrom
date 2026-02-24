@@ -1,0 +1,160 @@
+/* [project]/app/globals.css [app-client] (css) */
+:root {
+  --dark-color: #101211;
+  --black-color: #1f1f1f;
+  --primary-color: #3f6f63;
+  --white-color: #fff;
+  --secondary-color: #8c8c8c;
+}
+
+*, :before, :after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+html, body {
+  color: #fff;
+  font-variation-settings: "wdth" 100;
+  font-optical-sizing: auto;
+  background: #1f1f1f;
+  font-style: normal;
+}
+
+::selection {
+  color: #8c8c8c;
+  background: #3f6f63;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  display: flex;
+}
+
+ul, li {
+  list-style: none;
+}
+
+img:not([data-nimg]) {
+  object-fit: cover;
+  pointer-events: none;
+  width: 100%;
+  height: auto;
+}
+
+span {
+  align-items: center;
+  display: flex;
+}
+
+h1 {
+  font-size: 24px;
+}
+
+h2 {
+  font-size: 21px;
+}
+
+h3 {
+  font-size: 16px;
+}
+
+button {
+  background: none;
+  border: none;
+  outline: none;
+  display: flex;
+}
+
+input[type="search"]::-webkit-search-decoration {
+  display: none;
+}
+
+input[type="search"]::-webkit-search-cancel-button {
+  display: none;
+}
+
+input[type="search"]::-webkit-search-results-button {
+  display: none;
+}
+
+input[type="search"]::-webkit-search-results-decoration {
+  display: none;
+}
+
+.container {
+  width: 80%;
+  max-width: 1100px;
+  margin: 0 auto;
+  position: relative;
+}
+
+@media (max-width: 600px) {
+  .container {
+    width: 90%;
+  }
+}
+
+.spark {
+  width: 2rem;
+  height: 2rem;
+  box-shadow: 0 0 0px 0 var(--primary-color);
+  background: conic-gradient(from 0deg at 50% 50%, rgba(63, 111, 99, 0) 288deg, var(--primary-color) 352.8deg);
+  will-change: transform;
+  box-sizing: border-box;
+  opacity: 1;
+  border-radius: 1rem;
+  animation: 3s linear infinite spin;
+  position: relative;
+  overflow: hidden;
+}
+
+.spark:after {
+  content: "";
+  border: inherit;
+  pointer-events: none;
+  border-radius: inherit;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+}
+
+.glow-animation {
+  content: "";
+  background: linear-gradient(120deg, rgba(0, 0, 0, 0), rgba(255, 64, 30, .357), rgba(0, 0, 0, 0));
+  width: 200%;
+  height: 100%;
+  animation: 3s linear infinite lightpass;
+  position: absolute;
+  top: 0;
+  left: -50%;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes lightpass {
+  0% {
+    transform: translateX(-100%);
+  }
+
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/*# sourceMappingURL=app_globals_css_bad6b30c._.single.css.map*/

@@ -1,0 +1,6 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 4, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/iwmvi/Desktop/arkon/projects/workfrom/app/loading.jsx"],"sourcesContent":["export default function Loading() {\r\n  return (\r\n    <div\r\n      style={{\r\n        minHeight: \"80vh\",\r\n        display: \"flex\",\r\n        alignItems: \"center\",\r\n        justifyContent: \"center\",\r\n        background: \"#1f1f1f\",\r\n      }}\r\n    >\r\n      <div\r\n        style={{\r\n          width: \"2rem\",\r\n          height: \"2rem\",\r\n          borderRadius: \"50%\",\r\n          border: \"3px solid #101211\",\r\n          borderTopColor: \"#3f6f63\",\r\n          animation: \"spin 0.8s linear infinite\",\r\n        }}\r\n      />\r\n    </div>\r\n  );\r\n}\r\n"],"names":[],"mappings":";;;;;;AAAe,SAAS;IACtB,qBACE,8OAAC;QACC,OAAO;YACL,WAAW;YACX,SAAS;YACT,YAAY;YACZ,gBAAgB;YAChB,YAAY;QACd;kBAEA,cAAA,8OAAC;YACC,OAAO;gBACL,OAAO;gBACP,QAAQ;gBACR,cAAc;gBACd,QAAQ;gBACR,gBAAgB;gBAChB,WAAW;YACb;;;;;;;;;;;AAIR","debugId":null}}]
+}
