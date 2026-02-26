@@ -4,7 +4,11 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { assets, slugify } from "@/lib/data";
-import { TbActivityHeartbeat, TbMapPin } from "react-icons/tb";
+import {
+  TbActivityHeartbeat,
+  TbMapPin,
+  TbRosetteDiscountCheckFilled,
+} from "react-icons/tb";
 
 export function getDistanceInKm(lat1, lon1, lat2, lon2) {
   const R = 6371;
@@ -44,11 +48,11 @@ export default function SpotCard({
           position.coords.latitude,
           position.coords.longitude,
           lat,
-          lon
+          lon,
         );
         setDistance(km);
       },
-      () => {}
+      () => {},
     );
   }, [lat, lon]);
 
@@ -65,12 +69,15 @@ export default function SpotCard({
           sizes="(max-width: 600px) 100vw, 350px"
           style={{ objectFit: "cover" }}
         />
-        <span className="badge">
+        <span className={`badge ${verified ? "active" : ""}`} >
           {cost?.entry || (cost?.min_spend > 0 ? "Paid" : "Free")}
         </span>
       </div>
       <div className="card_info">
-        <h2 onClick={() => router.push(`/spot/${slug}`)}>{title}</h2>
+        <h2 onClick={() => router.push(`/spot/${slug}`)}>
+          <span>{title}</span>
+          
+        </h2>
         <div className="card_info_loc">
           <div className="item">
             <span>

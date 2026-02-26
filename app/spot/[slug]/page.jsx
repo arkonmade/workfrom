@@ -32,7 +32,7 @@ export async function generateMetadata({ params }) {
     description: spot.teaser,
     openGraph: {
       title: `${spot.name} - Workfrom Kigali`,
-      description: spot.teaser,
+      description: spot.description,
       type: "article",
       url: `https://workfrom.vercel.app/spot/${spot.slug}`,
       images: spot.gallery?.[0]
@@ -58,7 +58,7 @@ export default async function SpotPage({ params }) {
       <section className="hero">
         <div className="bg_img" aria-hidden="true">
           <Image
-            src={ spot.gallery[0] || assets.other.bg2}
+            src={spot.gallery[0] || assets.other.bg2}
             alt=""
             fill
             sizes="100vw"
@@ -190,7 +190,14 @@ export default async function SpotPage({ params }) {
 
             <div className="right_part">
               <div className="info_descr">
-                <h2>{spot.name}</h2>
+                <h2>
+                  <span>{spot.name}</span>
+                  {spot.isVerified && (
+                    <span className="badge_item badge">
+                      <TbRosetteDiscountCheckFilled />
+                    </span>
+                  )}
+                </h2>
                 <div className="info_loc">
                   <span className="item_loc">
                     <span>

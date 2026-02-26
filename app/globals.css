@@ -1,9 +1,10 @@
 :root {
   --dark-color: #101211;
   --black-color: #1f1f1f;
-  --primary-color: #3f6f63;
-  --white-color: #ffffff;
+  --primary-color: #3faf95;
+  --white-color: #f9f9f9;
   --secondary-color: #8c8c8c;
+  --accent-color: #ffd166;
 }
 
 *,
@@ -143,4 +144,8 @@ input[type="search"]::-webkit-search-results-decoration {
   100% {
     transform: translateX(100%);
   }
+}
+
+.badge{
+  color: var(--accent-color);
 }

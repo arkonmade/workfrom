@@ -1,8 +1,9 @@
 $dark-color: #101211;
 $black-color: #1f1f1f;
-$primary-color: #3f6f63;
-$white-color: #ffffff;
+$white-color: #f9f9f9;
+$primary-color: #3faf95;
 $secondary-color: #8c8c8c;
+$accent-color: #ffd166;
 
 $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 
@@ -264,7 +265,7 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
 
 // list card
 .Verified_badge {
-  color: $primary-color;
+  color: $accent-color;
 }
 .list_card {
   width: 100%;

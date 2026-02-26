@@ -48,7 +48,7 @@
 
 .spotpage .hero .content button.back {
   cursor: pointer;
-  color: #fff;
+  color: #f9f9f9;
   border-radius: 1rem;
   align-items: center;
   gap: .3rem;
@@ -95,7 +95,7 @@
 }
 
 .spotpage .hero .content h2 {
-  color: #fff;
+  color: #f9f9f9;
   margin-bottom: 1rem;
   font-size: 1.5rem;
 }
@@ -105,7 +105,8 @@
   -webkit-user-select: none;
   -moz-user-select: none;
   user-select: none;
-  background: rgba(63, 111, 99, .3);
+  color: #ffd166;
+  background: rgba(63, 175, 149, .3);
   border-radius: 1.2rem;
   align-items: center;
   gap: .3rem;
@@ -183,8 +184,8 @@
 }
 
 .spotpage .spot_details .content .left_part .left_info .links_card .links_head ul a {
-  color: #fff;
-  background: rgba(63, 111, 99, .3);
+  color: #f9f9f9;
+  background: rgba(63, 175, 149, .3);
   border-radius: 1rem;
   padding: .6rem;
   font-size: 1.1rem;
@@ -192,7 +193,7 @@
 }
 
 .spotpage .spot_details .content .left_part .left_info .links_card .links_head .website {
-  background: #3f6f63;
+  background: #3faf95;
   border-radius: 1rem;
   gap: .3rem;
   padding: .6rem 1rem;
@@ -201,7 +202,7 @@
 }
 
 .spotpage .spot_details .content .left_part .left_info .links_card .links_head .website:hover {
-  background: rgba(63, 111, 99, .3);
+  background: rgba(63, 175, 149, .3);
   position: relative;
   overflow: hidden;
 }
@@ -219,7 +220,7 @@
 }
 
 .spotpage .spot_details .content .left_part .left_info .links_card .links_list a .icon {
-  background: #3f6f63;
+  background: #3faf95;
   border-radius: .6rem;
   padding: .4rem;
   font-size: 1rem;
@@ -242,8 +243,15 @@
 }
 
 .spotpage .spot_details .content .right_part .info_descr h2 {
-  color: #fff;
+  color: #f9f9f9;
+  align-items: center;
+  gap: .3rem;
   font-size: 1.5rem;
+  display: flex;
+}
+
+.spotpage .spot_details .content .right_part .info_descr h2 .badge_item {
+  font-size: 1.2rem;
 }
 
 .spotpage .spot_details .content .right_part .info_descr .info_loc {
@@ -271,14 +279,14 @@
 }
 
 .spotpage .spot_details .content .right_part .info_descr h3 {
-  color: #fff;
+  color: #f9f9f9;
   margin-top: 1rem;
   font-size: 1.2rem;
   font-weight: 500;
 }
 
 .spotpage .spot_details .content .right_part .info_descr p {
-  color: rgba(255, 255, 255, .8);
+  color: rgba(249, 249, 249, .8);
   margin: .3rem 0;
   font-size: 1rem;
 }

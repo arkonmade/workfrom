@@ -40,7 +40,7 @@
 }
 
 .footer .content .greeting_contacts h2 {
-  color: #fff;
+  color: #f9f9f9;
   gap: .3rem;
   font-size: 1.5rem;
   display: flex;
@@ -54,13 +54,13 @@
 }
 
 .footer .content .greeting_contacts ul a {
-  color: #3f6f63;
+  color: #3faf95;
   transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
   display: flex;
 }
 
 .footer .content .greeting_contacts ul a:hover {
-  color: #fff;
+  color: #f9f9f9;
   font-style: italic;
 }
 
@@ -77,13 +77,13 @@
 }
 
 .footer .content .socials_footer h3 {
-  color: #fff;
+  color: #f9f9f9;
   font-weight: 500;
   transition: all 1s cubic-bezier(.68, -.55, .27, 1.55);
 }
 
 .footer .content .socials_footer h3:hover {
-  color: #3f6f63;
+  color: #3faf95;
   cursor: default;
 }
 
@@ -95,7 +95,7 @@
 }
 
 .footer .content .socials_footer ul a {
-  color: #fff;
+  color: #f9f9f9;
   background: #1f1f1f;
   border-radius: .8rem;
   padding: .6rem;
@@ -105,7 +105,7 @@
 }
 
 .footer .content .socials_footer ul a:hover {
-  background: #3f6f63;
+  background: #3faf95;
 }
 
 .header {
@@ -137,7 +137,7 @@
 }
 
 .header .content .bar {
-  background: #3f6f63;
+  background: #3faf95;
   border-radius: 2rem;
   gap: .3rem;
   height: 3rem;
@@ -148,7 +148,7 @@
 
 .header .content .bar button {
   cursor: pointer;
-  color: #fff;
+  color: #f9f9f9;
   background: none;
   border-radius: 2rem;
   justify-content: center;
@@ -181,7 +181,7 @@
 }
 
 .gallery_corousel {
-  background: #3f6f63;
+  background: #3faf95;
   border-radius: 20px;
   width: 100%;
   max-width: 700px;
@@ -202,7 +202,7 @@
 }
 
 .gallery_corousel .prev, .gallery_corousel .next {
-  color: #fff;
+  color: #f9f9f9;
   cursor: pointer;
   background: rgba(31, 31, 31, .5);
   border: none;
@@ -223,7 +223,7 @@
 
 .gallery_corousel .dots {
   text-align: center;
-  background: rgba(63, 111, 99, .8);
+  background: rgba(63, 175, 149, .8);
   border-radius: 9rem;
   max-width: -moz-fit-content;
   max-width: fit-content;
@@ -253,7 +253,7 @@
 }
 
 .Verified_badge {
-  color: #3f6f63;
+  color: #ffd166;
 }
 
 .list_card {
@@ -276,7 +276,7 @@
 .list_card .spot_image {
   aspect-ratio: 5 / 4;
   object-fit: cover;
-  background: #3f6f63;
+  background: #3faf95;
   border-radius: 24px;
   width: 150px;
   position: relative;
@@ -296,7 +296,7 @@
 }
 
 .list_card .spot_info h3 {
-  color: #fff;
+  color: #f9f9f9;
   cursor: pointer;
   -webkit-user-select: none;
   -moz-user-select: none;
@@ -311,12 +311,12 @@
 }
 
 .list_card .spot_info h3:hover {
-  color: #3f6f63;
+  color: #3faf95;
 }
 
 .list_card .spot_info .spot_loc {
   cursor: default;
-  color: rgba(255, 255, 255, .6);
+  color: rgba(249, 249, 249, .6);
   gap: .3rem;
   margin-top: .6rem;
   font-size: .8rem;
@@ -333,7 +333,7 @@
 
 .list_card .spot_info .spot_others .spot_category {
   cursor: pointer;
-  color: #3f6f63;
+  color: #3faf95;
   align-items: center;
   gap: .3rem;
   font-size: .8rem;
@@ -342,7 +342,7 @@
 
 .list_card .spot_info .spot_others .spot_distance {
   cursor: default;
-  color: rgba(255, 255, 255, .4);
+  color: rgba(249, 249, 249, .4);
   align-items: center;
   gap: .3rem;
   font-size: .8rem;

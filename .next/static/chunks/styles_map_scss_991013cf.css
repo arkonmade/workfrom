@@ -1,6 +1,6 @@
 /* [project]/styles/map.scss.css [app-client] (css) */
 .placeslist {
-  color: #fff;
+  color: #f9f9f9;
   background: #1f1f1f;
   width: 100%;
   position: relative;
@@ -86,7 +86,7 @@
 
 .placeslist .places_sec .list_view .content .load_more button {
   cursor: pointer;
-  color: #fff;
+  color: #f9f9f9;
   padding: .6rem 0;
   font-size: 1.1rem;
   display: flex;
