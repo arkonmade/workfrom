@@ -10,7 +10,9 @@
   },
   "dependencies": {
     "@vercel/analytics": "^1.6.1",
+    "axios": "^1.13.6",
     "leaflet": "^1.9.4",
+    "mongoose": "^9.2.3",
     "next": "^15.3.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
