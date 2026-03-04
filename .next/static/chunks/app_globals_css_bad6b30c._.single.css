@@ -41,6 +41,11 @@ ul, li {
   list-style: none;
 }
 
+img {
+  width: auto;
+  height: auto;
+}
+
 img:not([data-nimg]) {
   object-fit: cover;
   pointer-events: none;

@@ -72,7 +72,9 @@ __turbopack_context__.s([
     "slugify",
     ()=>slugify,
     "spots",
-    ()=>spots
+    ()=>spots,
+    "spots_v1",
+    ()=>spots_v1
 ]);
 const assets = {
     brand: {
@@ -90,7 +92,7 @@ const placeholder = "/images/bg/placeholder.jpeg";
 const placeholder1 = "/images/place/holder1.jpg";
 const placeholder2 = "/images/place/holder2.jpg";
 const placeholder3 = "/images/place/holder3.png";
-const spots = [
+const spots_v1 = [
     {
         id: "9f1c2a7e-6b4d-4c91-8e2f-3a7b5d9c1021",
         featured: true,
@@ -484,6 +486,230 @@ const spots = [
         work_score: 60,
         isVerified: false,
         created_at: "2026-02-19"
+    }
+];
+const spots = [
+    {
+        id: "9f1c2a7e-6b4d-4c91-8e2f-3a7b5d9c1029",
+        featured: true,
+        name: "Fab Cafe Kigali",
+        slug: "fab-cafe-kigali",
+        type: "cafe",
+        description: "Fab Cafe Kigali is located in the bustling FabLab Rwanda hub in Kacyiru, near Golf and MINAGRI. It offers a relaxed and well-organized workspace with comfortable desks and seating, ideal for full-day work sessions. The cafe serves a variety of drinks, fast food, and lunch options Monday through Friday, all at affordable prices comparable to other local cafes. Reliable power and strong WiFi make it easy to stay productive, while the calm, creative environment encourages focus. Regular visitors enjoy the blend of innovation hub energy with everyday cafe convenience. Its central location makes it accessible for both locals and visitors seeking a quality workspace with cafe vibes.",
+        teaser: "All-day work-friendly cafe with strong WiFi and affordable eats.",
+        location: {
+            area: "Kacyiru",
+            address: "44 KG 548 St",
+            city: "Kigali",
+            map_link: "https://www.google.com/maps/place/Fab+Cafe+Kigali/@-1.939463836687829,30.088147974487235,17z",
+            latitude: -1.939463836687829,
+            longitude: 30.088147974487235
+        },
+        workEnvironment: {
+            wifi_quality: "excellent",
+            power_reliability: "always",
+            noise_level: "moderate",
+            seating_comfort: "excellent",
+            work_friendly_hours: true
+        },
+        cost: {
+            price_range: "$$",
+            min_spend: null,
+            entry: "Free"
+        },
+        best_time: "8am–5pm",
+        amenities: {
+            air_conditioning: false,
+            parking: true,
+            food_available: true,
+            coffee_quality: "good"
+        },
+        reviews: {
+            total: 4,
+            avg_rating: 4.0
+        },
+        gallery: [
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772479259/1_evwiie.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480344/2_gfudzi.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480348/3_heil4b.webp"
+        ],
+        contact: {
+            phone: "+250788756286"
+        },
+        socials: {},
+        work_score: 78,
+        isVerified: true,
+        created_at: "2026-03-04"
+    },
+    {
+        id: "9f1c2a7e-6b4d-4c91-8e2f-3a7b5d9c1030",
+        featured: false,
+        name: "Question Coffee Gishushu",
+        slug: "question-coffee-gishushu",
+        type: "cafe",
+        description: "Question Coffee in Gishushu offers Rwanda's premier specialty coffee experience in a bright and welcoming space. Expertly trained baristas and roasters craft creative drinks, while the cafe emphasizes sustainability by working directly with women farmers. The environment combines casual charm with functional seating, reliable power, and strong WiFi, making it ideal for both work and social meetups. Affordable beverages and light meals keep visitors energized, and the calm atmosphere allows for focus or relaxation. This location is a hub for coffee enthusiasts and professionals alike, blending social impact with excellent cafe culture in Kigali.",
+        teaser: "Premium specialty coffee, sustainable sourcing, and work-friendly vibes.",
+        location: {
+            area: "Gishushu",
+            address: "8 KG 8 Ave",
+            city: "Kigali",
+            map_link: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.4967027348735!2d30.099695375502176!3d-1.9546881316090783!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca68ed5b87e6f%3A0x5f882830203e0aa3!2sQuestion%20Coffee%20Gishushu!5e0!3m2!1sen!2srw!4v1772632815184!5m2!1sen!2srw",
+            latitude: -1.9546881316090783,
+            longitude: 30.099695375502176
+        },
+        workEnvironment: {
+            wifi_quality: "excellent",
+            power_reliability: "always",
+            noise_level: "moderate",
+            seating_comfort: "good",
+            work_friendly_hours: true
+        },
+        cost: {
+            price_range: "$$",
+            min_spend: null,
+            entry: "Free"
+        },
+        best_time: "Weekdays 8am–6pm",
+        amenities: {
+            air_conditioning: true,
+            parking: true,
+            food_available: true,
+            coffee_quality: "excellent"
+        },
+        reviews: {
+            total: 214,
+            avg_rating: 4.6
+        },
+        gallery: [
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480119/5_napzzl.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480333/2_gsbp02.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772479342/6_pjqbo2.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480340/3_qmbugv.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772479348/1_zac7yy.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772479344/4_psxqye.webp"
+        ],
+        contact: {
+            phone: "+250781968027"
+        },
+        socials: {
+            twitter: "https://twitter.com/questioncaferw",
+            facebook: "https://facebook.com/questioncaferw",
+            instagram: "https://instagram.com/questioncaferw",
+            website: "https://www.questioncoffee.com/"
+        },
+        work_score: 89,
+        isVerified: false,
+        created_at: "2026-03-04"
+    },
+    {
+        id: "9f1c2a7e-6b4d-4c91-8e2f-3a7b5d9c1031",
+        featured: false,
+        name: "Question Coffee Kiyovu",
+        slug: "question-coffee-kiyovu",
+        type: "cafe",
+        description: "Question Coffee in Kiyovu continues Rwanda’s specialty coffee tradition in a stylish, modern environment. Visitors can enjoy expertly roasted and crafted beverages, sustainable sourcing directly from women farmers, and a cafe atmosphere designed for both work and leisure. Comfortable seating, strong WiFi, and reliable power make it perfect for all-day work sessions, casual meetings, or coffee appreciation. Light meals and affordable drinks complement the coffee experience, providing a balanced space for productivity and relaxation. The cafe’s commitment to social impact and high-quality coffee culture makes it a standout destination in Kigali. Every visit supports farmer training and community development.",
+        teaser: "Stylish cafe, specialty coffee, and sustainable sourcing.",
+        location: {
+            area: "Kiyovu",
+            address: "House 31, KN 41 St",
+            city: "Kigali",
+            map_link: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.493647204775!2d30.06756207448731!3d-1.9559741367237402!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca7008d31cde3%3A0x1e63f2b063bb5104!2sQuestion%20Coffee%20Kiyovu!5e0!3m2!1sen!2srw!4v1772632790259!5m2!1sen!2srw",
+            latitude: -1.9559741367237402,
+            longitude: 30.06756207448731
+        },
+        workEnvironment: {
+            wifi_quality: "excellent",
+            power_reliability: "always",
+            noise_level: "moderate",
+            seating_comfort: "good",
+            work_friendly_hours: true
+        },
+        cost: {
+            price_range: "$$",
+            min_spend: null,
+            entry: "Free"
+        },
+        best_time: "Weekdays 8am–6pm",
+        amenities: {
+            air_conditioning: true,
+            parking: true,
+            food_available: true,
+            coffee_quality: "excellent"
+        },
+        reviews: {
+            total: 198,
+            avg_rating: 4.5
+        },
+        gallery: [
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480333/2_gsbp02.webp",
+            "https://res.cloudinary.com/drhaymf2z/image/upload/v1772480119/5_napzzl.webp",
+            "https://lh3.googleusercontent.com/gps-cs-s/AHVAweq8nGvSj6_rRAj9i3Tdof6pPanqK3ubm9Nb0tfRJvb5yFQN5lVcJYnLOha1YFjNSGS2WAstx5puJj5fR3uuP1qKJyZLS-IJhDKDdO2kz6IeYtdgf6kUKcXB_64YN-ZLCDNWnB8=s1360-w1360-h1020-rw"
+        ],
+        contact: {
+            phone: "+250791212910"
+        },
+        socials: {
+            twitter: "https://twitter.com/questioncaferw",
+            facebook: "https://facebook.com/questioncaferw",
+            instagram: "https://instagram.com/questioncaferw",
+            website: "https://www.questioncoffee.com/"
+        },
+        work_score: 88,
+        isVerified: false,
+        created_at: "2026-03-04"
+    },
+    {
+        id: "9f1c2a7e-6b4d-4c91-8e2f-3a7b5d9c1032",
+        featured: true,
+        name: "Kigali Public Library",
+        slug: "rwanda-national-library",
+        type: "library",
+        description: "The Kigali Public Library, officially known as Inkoranyabitabo y'Igihugu, is Rwanda's national library and a hub for learning, research, and community collaboration. Founded in 1989 and opened in 2012, the library offers both printed and digital collections, supporting diverse user needs from quiet study to collaborative projects. Its environment is peaceful and extremely quiet, ideal for focused work, though power outlets are limited, so plan accordingly. Visitors can also rent private offices for extended sessions. Reliable WiFi covers most areas, and the library staff provide support for all types of work. Centrally located on KN 8 Ave, it’s easily accessible and provides a professional, studious atmosphere for students, professionals, and researchers alike.",
+        teaser: "Quiet, professional workspace with digital & print collections.",
+        location: {
+            area: "Kigali City Center",
+            address: "338H+783, KN 8 Ave",
+            city: "Kigali",
+            map_link: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3987.543781923925!2d30.076073674487237!3d-1.9347655366776944!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x19dca6bad0e6e8f1%3A0xaefc53eb751c9253!2sKigali%20Public%20Library!5e0!3m2!1sen!2srw!4v1772633269100!5m2!1sen!2srw",
+            latitude: -1.9347655366776944,
+            longitude: 30.076073674487237
+        },
+        workEnvironment: {
+            wifi_quality: "good",
+            power_reliability: "limited",
+            noise_level: "quiet",
+            seating_comfort: "good",
+            work_friendly_hours: true
+        },
+        cost: {
+            price_range: "$",
+            min_spend: null,
+            entry: "Free"
+        },
+        best_time: "Weekdays 9am–8pm",
+        amenities: {
+            security: true,
+            air_conditioning: false,
+            food_available: false,
+            coffee_quality: null,
+            outdoor_seating: false
+        },
+        reviews: {
+            total: 120,
+            avg_rating: 4.4
+        },
+        gallery: [
+            "https://lh3.googleusercontent.com/gps-cs-s/AHVAweq8EFr5-YIJO6cn1aDBwr2KnTzULfo4IrPEopkDL3RI6HOyrstvmICNsjCY_GLf-UQLCNJFi0CVzrva9sOVzR5QwoKphsIUksQoEeTLq_lK5ynhiboMFSi4T9jUq1s157dcQfqk=w243-h174-n-k-no-nu",
+            "https://lh3.googleusercontent.com/gps-cs-s/AHVAwersldFhNZozAX9rTlTDsRrAnY9AVEGwkpPa5c4r1ULLtyurO11KGLzSlCxZ4Dabk5CJJbCuBzXegjO5gq8Q1JtNgmBw8MrWkFwsIKJCl2W7eMLUXWrwBoROD8Ax5oddwlWRJPIsyg=w243-h174-n-k-no-nu",
+            "https://lh3.googleusercontent.com/gps-cs-s/AHVAweopgqFUZydCTCxRoYAUAgbSazjTZvKRTSlip1OkFJ14ZE0LDU3e4liRi1ThgJPqrC0crT1bttmpxOKj7JNBnUxGNjBp2RWGvzpjEIdl97U0FgpfYBWybXi9i57yf7gAy783f7VW=w243-h304-n-k-no-nu"
+        ],
+        contact: {
+            phone: "+250788500777"
+        },
+        socials: {},
+        work_score: 85,
+        isVerified: true,
+        created_at: "2026-03-04"
     }
 ];
 function slugify(text) {

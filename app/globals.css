@@ -43,6 +43,10 @@ ul,
 li {
   list-style: none;
 }
+img {
+  width: auto;
+  height: auto;
+}
 img:not([data-nimg]) {
   width: 100%;
   height: auto;
@@ -146,6 +150,6 @@ input[type="search"]::-webkit-search-results-decoration {
   }
 }
 
-.badge{
+.badge {
   color: var(--accent-color);
 }
