@@ -1,0 +1,8 @@
+#!/usr/bin/env sh
+# .husky/pre-push
+# Runs unit tests before allowing a push.
+# Prevents broken code from reaching the remote branch.
+
+. "$(dirname -- "$0")/_/husky.sh"
+
+npm test -- --passWithNoTests --bail

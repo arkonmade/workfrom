@@ -1,0 +1,38 @@
+{
+  "ci": {
+    "assert": {
+      "assertions": {
+        "categories:performance":    ["error", { "minScore": 0.80 }],
+        "categories:accessibility":  ["error", { "minScore": 0.88 }],
+        "categories:seo":            ["error", { "minScore": 0.95 }],
+        "categories:best-practices": ["warn",  { "minScore": 0.90 }],
+
+        "first-contentful-paint":    ["warn",  { "maxNumericValue": 2500 }],
+        "largest-contentful-paint":  ["error", { "maxNumericValue": 3000 }],
+        "cumulative-layout-shift":   ["error", { "maxNumericValue": 0.1 }],
+        "total-blocking-time":       ["warn",  { "maxNumericValue": 300 }],
+
+        "uses-optimized-images":     ["warn"],
+        "uses-webp-images":          ["warn"],
+        "uses-long-cache-ttl":       ["warn"],
+
+        "meta-description":          ["error"],
+        "document-title":            ["error"],
+        "html-has-lang":             ["error"],
+        "image-alt":                 ["error"]
+      }
+    },
+    "collect": {
+      "numberOfRuns": 2,
+      "startServerCommand": "npm run start",
+      "url": [
+        "http://localhost:3000",
+        "http://localhost:3000/spots",
+        "http://localhost:3000/spot/fab-cafe-kigali"
+      ]
+    },
+    "upload": {
+      "target": "temporary-public-storage"
+    }
+  }
+}

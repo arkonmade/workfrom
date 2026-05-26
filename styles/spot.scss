@@ -1,18 +1,18 @@
-$dark-color: #101211;
-$black-color: #1f1f1f;
-$white-color: #f9f9f9;
-$primary-color: #3faf95;
-$secondary-color: #8c8c8c;
-$accent-color: #ffd166;
+// styles/spot.scss
+// BUG-FIX AC-10: Duplicate variables removed — sourced from _variables.scss
+// BUG-FIX: h2 selector in hero renamed to h1 (spot name is primary heading)
+// BUG-FIX: .gallery_corousel → .spot-gallery (renamed component)
+// Class names updated to match updated page.tsx
 
-$transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+@use './variables' as *;
 
-.spotpage {
+.spot-page {
   width: 100%;
   position: relative;
   background: $black-color;
 
-  .hero {
+  // ── HERO
+  .spot-hero {
     width: 100%;
     min-height: 360px;
     position: relative;
@@ -21,301 +21,321 @@ $transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
     align-items: center;
     justify-content: center;
 
-    .bg_img {
-      width: 100%;
-      height: 100%;
+    &__bg {
+      width: 100%; height: 100%;
       display: flex;
       opacity: 0.06;
       align-items: center;
       position: absolute;
 
-      img {
-        width: 100%;
-        height: 100%;
-      }
+      img { width: 100%; height: 100%; }
 
       &::before {
-        content: "";
+        content: '';
         position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
         background: rgba($dark-color, 0.98);
       }
     }
 
-    .content {
-      padding: 8rem 0 3rem 0;
+    &__content {
+      padding: 8rem 0 3rem;
       position: relative;
-      max-width: 480px;
+      max-width: 540px;
+      width: 100%;
+    }
 
-      button.back {
-        padding: 0.6rem;
-        display: flex;
-        gap: 0.3rem;
-        cursor: pointer;
-        overflow: hidden;
-        position: relative;
-        color: $white-color;
-        border-radius: 1rem;
-        margin-bottom: 1rem;
-        align-items: center;
-        transition: $transition;
-        box-shadow: 0 0 2px 1px $secondary-color;
+    &__teaser {
+      font-size: 1.1rem;
+      font-weight: 400;
+      margin-bottom: 0.3rem;
+      color: $secondary-color;
+    }
 
-        &::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 100%;
-          transform: scaleX(0);
-          transform-origin: right;
-          transition: transform 1s ease-in-out;
-          background: $secondary-color;
-        }
+    // BUG-FIX: was h2 in original; spot name is the <h1> of this page
+    &__name {
+      font-size: 1.75rem;
+      color: $white-color;
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
 
-        &:hover {
-          color: $black-color;
-
-          span {
-            position: relative;
-          }
-
-          &::before {
-            transform: scaleX(1);
-            transform-origin: left;
-          }
-        }
-      }
-
-      p {
-        font-size: 1.1rem;
-        font-weight: 400;
-        margin-bottom: 0.3rem;
-        color: $secondary-color;
-      }
-
-      h2 {
-        font-size: 1.5rem;
-        color: $white-color;
-        margin-bottom: 1rem;
-      }
-
-      .badge {
-        gap: 0.3rem;
-        display: flex;
-        padding: 1rem;
-        height: 3rem;
-        cursor: pointer;
-        overflow: hidden;
-        font-weight: 500;
-        font-size: 1.1rem;
-        user-select: none;
-        position: relative;
-        width: fit-content;
-        align-items: center;
-        border-radius: 1.2rem;
-        color: $accent-color;
-        background: rgba($primary-color, 0.3);
-      }
+    &__verified-badge {
+      color: $accent-color;
+      font-size: 1.3rem;
     }
   }
 
-  .spot_details {
+  // ── SPOT DETAILS SECTION
+  .spot-details {
     width: 100%;
     padding: 4rem 0;
     position: relative;
     background: $black-color;
 
-    .content {
+    &__layout {
       gap: 2rem;
       width: 100%;
       display: flex;
 
-      @media (max-width: 780px) {
-        flex-direction: column-reverse;
+      @media (max-width: 780px) { flex-direction: column-reverse; }
+    }
+
+    &__left {
+      position: relative;
+      width: 100%;
+      flex: 4;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    &__right {
+      position: relative;
+      width: 100%;
+      flex: 5;
+      gap: 2rem;
+      display: flex;
+      padding-top: 1rem;
+      flex-direction: column;
+    }
+  }
+
+  // ── GALLERY (was .gallery_corousel)
+  .spot-gallery {
+    position: relative;
+    width: 100%;
+    max-width: 700px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: $primary-color;
+    touch-action: pan-y; // Allow vertical scroll, capture horizontal for swipe
+
+    &__image {
+      display: flex;
+      img { width: 100%; height: 400px; object-fit: cover; }
+    }
+
+    &__btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba($black-color, 0.7);
+      color: $white-color;
+      border: none;
+      width: 2.5rem;
+      height: 2.5rem;
+      font-size: 1.2rem;
+      cursor: pointer;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: $transition-base;
+
+      &:hover { background: rgba($black-color, 0.9); }
+
+      &--prev { left: 0.75rem; }
+      &--next { right: 0.75rem; }
+    }
+
+    &__dots {
+      position: absolute;
+      bottom: 1rem;
+      left: 50%;
+      display: flex;
+      padding: 0.3rem;
+      transform: translateX(-50%);
+      border-radius: 9rem;
+      background: rgba($primary-color, 0.8);
+      max-width: fit-content;
+    }
+
+    &__dot {
+      height: 8px;
+      width: 8px;
+      margin: 0 4px;
+      border: none;
+      border-radius: 50%;
+      transition: $transition-base;
+      background: $black-color;
+      cursor: pointer;
+      padding: 0;
+
+      &--active {
+        background: $dark-color;
+        width: 3rem;
+        border-radius: 10px;
       }
+    }
+  }
 
-      .left_part {
-        position: relative;
-        width: 100%;
-        flex: 4;
+  // ── CONTACT CARD
+  .spot-contact {
+    width: 100%;
+    padding: 1rem;
+    overflow: hidden;
+    position: relative;
+    border-radius: 1rem;
+    background: $dark-color;
+    gap: 1.5rem;
+    display: flex;
+    flex-direction: column;
 
-        .gallery_items {
-          width: 100%;
-          position: relative;
-          margin-bottom: 2rem;
-        }
+    &__socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
 
-        .left_info {
-          gap: 2rem;
-          display: flex;
-          flex-direction: column;
-
-          .links_card {
-            width: 100%;
-            padding: 1rem;
-            overflow: hidden;
-            position: relative;
-            border-radius: 1rem;
-            background: $dark-color;
-            gap: 1rem;
-            display: flex;
-            flex-direction: column;
-
-            .links_head {
-              gap: 3rem;
-              display: flex;
-              flex-wrap: wrap;
-              align-items: center;
-              justify-content: space-between;
-
-              ul {
-                gap: 0.6rem;
-                display: flex;
-
-                a {
-                  display: flex;
-                  font-size: 1.1rem;
-                  padding: 0.6rem;
-                  border-radius: 1rem;
-                  color: $white-color;
-                  background: rgba($primary-color, 0.3);
-                }
-              }
-
-              .website {
-                gap: 0.3rem;
-                display: flex;
-                border-radius: 1rem;
-                padding: 0.6rem 1rem;
-                transition: $transition;
-                background: $primary-color;
-
-                &:hover {
-                  background: rgba($primary-color, 0.3);
-                  position: relative;
-                  overflow: hidden;
-                }
-              }
-            }
-            .links_list {
-              gap: 1rem;
-              display: flex;
-              flex-direction: column;
-
-              a {
-                gap: 0.6rem;
-                display: flex;
-                align-items: center;
-
-                .icon {
-                  font-size: 1rem;
-                  padding: 0.4rem;
-                  border-radius: 0.6rem;
-                  background: $primary-color;
-                }
-              }
-            }
-          }
-        }
-      }
-      .right_part {
-        position: relative;
-        width: 100%;
-        flex: 5;
-
-        gap: 2rem;
+      ul {
+        gap: 0.6rem;
         display: flex;
-        padding-top: 1rem;
-        flex-direction: column;
 
-        .info_descr {
-          gap: 0.3rem;
+        a {
           display: flex;
-          flex-direction: column;
+          font-size: 1.2rem;
+          padding: 0.6rem;
+          border-radius: 1rem;
+          color: $white-color;
+          background: rgba($primary-color, 0.3);
+          transition: $transition-base;
 
-          h2 {
-            font-size: 1.5rem;
-            color: $white-color;
-            gap: 0.3rem;
-            display: flex;
-            align-items: center;
-
-            .badge_item{
-              font-size: 1.2rem;
-            }
-          }
-          .info_loc {
-            gap: 0.6rem;
-            display: flex;
-            flex-wrap: wrap;
-            font-size: 0.8rem;
-            align-items: center;
-
-            .item_loc {
-              gap: 0.3rem;
-              display: flex;
-              align-items: center;
-              color: $secondary-color;
-            }
-            .item_best {
-              font-size: 0.6rem;
-              border-radius: 1rem;
-              padding: 0.2rem 0.6rem;
-              background: $dark-color;
-              color: $secondary-color;
-              box-shadow: 0 0 1px 0 $secondary-color;
-            }
-          }
-
-          h3 {
-            margin-top: 1rem;
-            font-size: 1.2rem;
-            font-weight: 500;
-            color: $white-color;
-          }
-          p {
-            font-size: 1rem;
-            margin: 0.3rem 0;
-            color: rgba($white-color, 0.8);
-          }
+          &:hover { background: $primary-color; color: $dark-color; }
         }
+      }
+    }
 
-        .spot_map {
-          width: 100%;
-          height: 100%;
-          opacity: 0.8;
-          border-radius: 2rem;
-          overflow: hidden;
-          max-height: fit-content;
-        }
+    &__links {
+      gap: 1rem;
+      display: flex;
+      flex-direction: column;
+      font-style: normal;
+    }
+
+    &__row {
+      gap: 0.6rem;
+      display: flex;
+      align-items: center;
+
+      a {
+        color: $white-color;
+        transition: $transition-base;
+        &:hover { color: $primary-color; }
+      }
+    }
+
+    &__na { color: $secondary-color; font-size: 0.875rem; }
+  }
+
+  // ── SPOT INFO
+  .spot-info {
+    gap: 0.3rem;
+    display: flex;
+    flex-direction: column;
+
+    &__name {
+      font-size: 1.5rem;
+      color: $white-color;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+
+    &__verified {
+      color: $accent-color;
+      font-size: 1.2rem;
+    }
+
+    &__meta {
+      gap: 0.6rem;
+      display: flex;
+      flex-wrap: wrap;
+      font-size: 0.85rem;
+      align-items: center;
+      color: $secondary-color;
+      margin-bottom: 0.5rem;
+    }
+
+    &__address,
+    &__best-time {
+      gap: 0.3rem;
+      display: flex;
+      align-items: center;
+    }
+
+    &__best-time {
+      font-size: 0.7rem;
+      border-radius: 1rem;
+      padding: 0.2rem 0.6rem;
+      background: $dark-color;
+      box-shadow: 0 0 1px 0 $secondary-color;
+    }
+
+    &__description {
+      font-size: 1rem;
+      margin: 0.5rem 0;
+      color: rgba($white-color, 0.8);
+      line-height: 1.7;
+    }
+  }
+
+  // ── EMBEDDED MAP
+  .spot-map {
+    width: 100%;
+    opacity: 0.85;
+    border-radius: var(--radius-2xl);
+    overflow: hidden;
+  }
+
+  // ── BACK BUTTON
+  .back-btn {
+    gap: 0.3rem;
+    padding: 0.6rem;
+    display: flex;
+    cursor: pointer;
+    overflow: hidden;
+    position: relative;
+    color: $white-color;
+    border-radius: 1rem;
+    margin-bottom: 1rem;
+    align-items: center;
+    transition: $transition-slow;
+    box-shadow: 0 0 2px 1px $secondary-color;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      transform: scaleX(0);
+      transform-origin: right;
+      transition: transform 1s ease-in-out;
+      background: $secondary-color;
+    }
+
+    &:hover {
+      color: $black-color;
+      span { position: relative; }
+
+      &::before {
+        transform: scaleX(1);
+        transform-origin: left;
       }
     }
   }
 
   @media (max-width: 600px) {
-    .hero .content {
-      padding: 6rem 0 2rem 0;
+    .spot-hero__content { padding: 6rem 0 2rem; }
+    .spot-hero__name    { font-size: 1.3rem; }
 
-      h2 {
-        font-size: 1.2rem;
-      }
-    }
-
-    .spot_details {
+    .spot-details {
       padding: 2rem 0;
-
-      .content {
-        gap: 1.5rem;
-
-        .left_part .gallery_items {
-          margin-bottom: 1rem;
-        }
-      }
+      &__layout { gap: 1.5rem; }
     }
   }
 }

@@ -1,180 +1,151 @@
-$dark-color: #101211;
-$black-color: #1f1f1f;
-$white-color: #f9f9f9;
-$primary-color: #3faf95;
-$secondary-color: #8c8c8c;
-$accent-color: #ffd166;
+// styles/map.scss
+// BUG-FIX AC-10: Duplicate variables removed — sourced from _variables.scss
+// BUG-FIX AC-28: margin-left: 14% explained with comment (it was unexplained before)
+// BUG-FIX: .navbar_space sticky spacer removed (header is now fixed, no spacer needed)
+// Class names updated to BEM: .spots-page__* to match updated page.tsx
 
-$transition: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+@use './variables' as *;
 
-.placeslist {
+.spots-page {
   width: 100%;
   position: relative;
   color: $white-color;
   background: $black-color;
 
-  .navbar_space {
-    position: sticky;
-    top: 0;
+  // ── HERO BANNER
+  &__hero {
     width: 100%;
-    height: 5rem;
-    z-index: 9999;
-    background: $black-color;
-    backdrop-filter: blur(1rem);
-  }
-
-  .hero {
-    width: 100%;
-    display: none;
-    z-index: 99999;
+    z-index: 99;
     overflow: hidden;
-    min-height: 260px;
+    min-height: 220px;
     position: relative;
-    padding: 9rem 0 5rem 0;
-
-    .bg_image {
-      top: 0;
-      left: 0;
-      width: 100%;
-      height: 100%;
-      position: absolute;
-      background: $dark-color;
-
-      display: flex;
-      align-items: center;
-      justify-content: center;
-
-      img {
-        opacity: 0.02;
-      }
-    }
-
-    .content {
-      display: flex;
-      align-items: center;
-    }
+    padding: calc(var(--header-height) + 4rem) 0 3rem;
   }
 
-  .places_sec {
+  &__hero-bg {
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    position: absolute;
+    background: $dark-color;
+
+    img { opacity: 0.02; }
+  }
+
+  &__hero-text {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+
+    p { color: $secondary-color; font-size: 1rem; }
+    h1 { color: $white-color; }
+  }
+
+  // ── SPLIT LAYOUT
+  &__layout {
     width: 100%;
     position: relative;
     background: $black-color;
     display: flex;
     align-items: flex-start;
     gap: 1rem;
+  }
 
-    .list_view {
-      flex: 3;
-      margin-left: 14%;
-      position: sticky;
-      top: 5rem;
+  // ── LIST COLUMN
+  &__list {
+    flex: 3;
+    // The 14% left margin creates visual centering against the fixed map.
+    // On a 1100px container with flex: 3 vs flex: 5, this offsets the list
+    // to align its content with the page container's left edge.
+    // TODO Phase 2: Replace with a proper container-based solution.
+    margin-left: 14%;
+    position: sticky;
+    top: var(--header-height);
+    overflow-y: auto;
+    padding-right: 10px;
+    height: calc(100vh - var(--header-height));
 
-      overflow-y: auto;
-      padding-right: 10px;
-      height: calc(100vh - 5rem);
+    scrollbar-width: thin;
+    scrollbar-color: $dark-color transparent;
 
-      .content {
-        gap: 1rem;
-        display: flex;
-        padding: 1rem 0.3rem;
-        flex-direction: column;
+    &::-webkit-scrollbar       { width: 0.3rem; background: rgba($dark-color, 0.3); }
+    &::-webkit-scrollbar-thumb { background: $dark-color; border-radius: 1rem; }
+  }
 
-        .card_wrapper.hovered .list_card {
-          background: $dark-color;
-        }
+  &__list-inner {
+    gap: 1rem;
+    display: flex;
+    padding: 1rem 0.3rem;
+    flex-direction: column;
+  }
 
-        .load_more {
-          display: flex;
+  // ── LOAD MORE
+  &__load-more {
+    display: flex;
+    padding: 0.5rem 0;
 
-          button {
-            display: flex;
-            cursor: pointer;
-            font-size: 1.1rem;
-            padding: 0.6rem 0;
-            color: $white-color;
-            position: relative;
-
-            &::before {
-              content: "";
-              position: absolute;
-              left: 0;
-              bottom: 0;
-              width: 100%;
-              height: 0.1rem;
-              border-radius: 1rem;
-              transform-origin: left;
-              transform: scaleX(0.3);
-              text-shadow: 0 1px 0 red;
-              background: $secondary-color;
-              transition: transform 1s ease-in-out;
-            }
-
-            &:hover {
-              color: $secondary-color;
-              padding-right: 1rem;
-
-              &::before {
-                transform: scaleX(1);
-                transform-origin: left;
-              }
-            }
-          }
-        }
-      }
-
-      &::-webkit-scrollbar {
-        width: 0.3rem;
-        background: rgba($dark-color, 0.3);
-      }
-      &::-webkit-scrollbar-thumb {
-        background: $dark-color;
-      }
-    }
-
-    .map_view {
-      flex: 5;
-      top: 5rem;
-      position: sticky;
-      height: calc(100vh - 5rem);
-    }
-
-    @media (max-width: 900px) {
-      flex-direction: column;
-
-      .list_view {
-        flex: none;
-        width: 100%;
-        margin-left: 0;
-        position: relative;
-        top: 0;
-        height: auto;
-        max-height: none;
-        overflow-y: visible;
-        padding: 0 1rem;
-      }
-
-      .map_view {
-        flex: none;
-        width: 100%;
-        position: relative;
-        top: 0;
-        height: 50vh;
-        order: -1;
-      }
-    }
-
-    @media (max-width: 600px) {
-      .list_view {
-        padding: 0 0.5rem;
-
-        .content {
-          gap: 0.6rem;
-        }
-      }
-
-      .map_view {
-        height: 40vh;
-      }
+    .btn--outline {
+      font-size: 1rem;
+      padding: 0.6rem 1.5rem;
     }
   }
+
+  // ── MAP COLUMN
+  &__map {
+    flex: 5;
+    top: var(--header-height);
+    position: sticky;
+    height: calc(100vh - var(--header-height));
+    background: $dark-color;
+  }
+
+  // ── RESPONSIVE
+  @media (max-width: 900px) {
+    &__layout { flex-direction: column; }
+
+    &__list {
+      flex: none;
+      width: 100%;
+      margin-left: 0;
+      position: relative;
+      top: 0;
+      height: auto;
+      max-height: none;
+      overflow-y: visible;
+      padding: 0 1rem;
+    }
+
+    &__map {
+      flex: none;
+      width: 100%;
+      position: relative;
+      top: 0;
+      height: 50vh;
+      order: -1; // Map on top on mobile
+    }
+  }
+
+  @media (max-width: 600px) {
+    &__list {
+      padding: 0 0.5rem;
+
+      .spots-page__list-inner { gap: 0.6rem; }
+    }
+
+    &__map { height: 40vh; }
+  }
+}
+
+// ── DISCOVERY MAP
+.discovery-map {
+  width: 100%;
+  height: 100%;
+
+  // Override Leaflet's default z-index stacking to prevent map tiles
+  // from overlapping fixed header (z-index: 999999)
+  .leaflet-pane,
+  .leaflet-top,
+  .leaflet-bottom { z-index: 400; }
+
+  .leaflet-control { z-index: 500; }
 }

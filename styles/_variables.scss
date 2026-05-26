@@ -1,0 +1,123 @@
+// styles/_variables.scss
+// THE ONLY PLACE design tokens are defined.
+// All other .scss files import this file.
+// BUG-FIX AC-10: Previously each of 4 SCSS files re-declared these identically.
+//
+// Usage in other SCSS files:
+//   @use './variables' as *;  (then use $variables directly)
+//   OR rely on CSS custom properties (preferred for runtime theming)
+
+// ═══════════════════════════════════════════
+// SCSS variables (compile-time)
+// ═══════════════════════════════════════════
+
+$dark-color:      #101211;
+$black-color:     #1f1f1f;
+$white-color:     #f9f9f9;
+$primary-color:   #3faf95;
+$primary-dark:    #2d8a75;
+$primary-muted:   #3f6f63;
+$secondary-color: #8c8c8c;
+$accent-color:    #ffd166;
+$accent-warm:     #ff6b35;
+$error-color:     #ef4444;
+$success-color:   #22c55e;
+
+$transition-base: all 0.25s ease;
+$transition-slow: all 1s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+$transition-fast: all 0.15s ease;
+
+$container-max:   1100px;
+$container-width: 88%;
+$header-height:   64px;
+
+$radius-sm:   0.375rem;
+$radius-md:   0.5rem;
+$radius-lg:   0.75rem;
+$radius-xl:   1rem;
+$radius-2xl:  1.5rem;
+$radius-full: 9999px;
+
+// ═══════════════════════════════════════════
+// CSS custom properties (runtime, themeable)
+// Declared on :root — used throughout components
+// ═══════════════════════════════════════════
+
+:root {
+  // Backgrounds
+  --color-bg-base:     #{$black-color};
+  --color-bg-elevated: #2a2a2a;
+  --color-bg-surface:  #{$dark-color};
+
+  // Brand
+  --color-primary:       #{$primary-color};
+  --color-primary-dark:  #{$primary-dark};
+  --color-primary-muted: #{$primary-muted};
+  --color-accent:        #{$accent-color};
+  --color-accent-warm:   #{$accent-warm};
+
+  // Text
+  --color-text-primary:   #{$white-color};
+  --color-text-secondary: #{$secondary-color};
+  --color-text-muted:     #555555;
+  --color-text-inverse:   #{$dark-color};
+
+  // Semantic
+  --color-error:   #{$error-color};
+  --color-success: #{$success-color};
+  --color-verified: #{$primary-color};
+
+  // Work score colours
+  --color-score-excellent: #4ade80;
+  --color-score-good:      #facc15;
+  --color-score-fair:      #fb923c;
+  --color-score-poor:      #f87171;
+
+  // Shadows
+  --shadow-sm:          0 1px 3px rgba(0,0,0,0.3);
+  --shadow-md:          0 4px 12px rgba(0,0,0,0.4);
+  --shadow-lg:          0 8px 24px rgba(0,0,0,0.5);
+  --shadow-glow:        0 0 20px rgba(63,175,149,0.25);
+
+  // Layout
+  --container-max:    #{$container-max};
+  --container-width:  #{$container-width};
+  --header-height:    #{$header-height};
+
+  // Border radius
+  --radius-sm:   #{$radius-sm};
+  --radius-md:   #{$radius-md};
+  --radius-lg:   #{$radius-lg};
+  --radius-xl:   #{$radius-xl};
+  --radius-2xl:  #{$radius-2xl};
+  --radius-full: #{$radius-full};
+
+  // Transitions
+  --transition-fast: #{$transition-fast};
+  --transition-base: #{$transition-base};
+  --transition-slow: #{$transition-slow};
+
+  // Typography scale
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+  --text-6xl:  3.75rem;
+
+  // Spacing
+  --space-1:  0.25rem;
+  --space-2:  0.5rem;
+  --space-3:  0.75rem;
+  --space-4:  1rem;
+  --space-6:  1.5rem;
+  --space-8:  2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+}

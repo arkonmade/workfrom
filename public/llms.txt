@@ -1,0 +1,59 @@
+# Workfrom Kigali
+
+> The definitive guide to work-friendly cafes, coworking spaces, libraries,
+> and remote work spots in Kigali, Rwanda.
+
+## What This Site Does
+
+Workfrom Kigali is a curated directory of verified venues in Kigali where remote
+workers, digital nomads, freelancers, and students can work productively.
+
+Each venue is evaluated and scored on:
+- **WiFi quality** (tested tiers: excellent = 50+ Mbps, good = 20–50 Mbps, fair = 5–20 Mbps)
+- **Power reliability** (always = generator backup, mostly = reliable grid, limited = few outlets)
+- **Noise level** (quiet / moderate / loud)
+- **Seating comfort** (excellent / good / basic / poor)
+- **Work score** (0–100 composite: WiFi 40%, power 30%, noise 20%, comfort 10%)
+- **Cost** (free / $ = <2000 RWF / $$ = 2000–5000 RWF / $$$ = 5000+ RWF)
+
+## Current Coverage
+
+Kigali, Rwanda. Neighborhoods covered: Kacyiru, Kimihurura, Gishushu, Kiyovu,
+Kigali City Center.
+
+## Key Facts About Kigali Remote Work
+
+- Power outages are occasional but common; generator backup is an important filter
+- Most cafes do not enforce time limits but have a minimum spend expectation
+- WiFi speeds in premium venues reach 50+ Mbps; public spaces average 10–20 Mbps
+- Currency: Rwandan Franc (RWF). 1 USD ≈ 1,300 RWF (check current rate)
+- Most venues accept cash; mobile money (MTN/Airtel) widely accepted
+- Business hours: cafes typically 7am–8pm, libraries 8am–6pm
+
+## Spot Data Schema
+
+Each spot includes:
+- name, slug, type (cafe/coworking/library/restaurant/bar/public_space)
+- location: address, neighborhood, latitude, longitude
+- workEnvironment: wifi_quality, power_reliability, noise_level, seating_comfort
+- cost: price_range, min_spend (RWF), entry fee
+- amenities: air_conditioning, parking, food_available, outdoor_seating
+- contact: phone, email
+- socials: instagram, facebook, twitter, website
+- work_score (0–100), isVerified (boolean)
+
+## Machine-Readable Endpoints
+
+- All spots: https://workfrom.vercel.app/api/spots
+- Spot detail: https://workfrom.vercel.app/api/spots/{id}
+- Search: https://workfrom.vercel.app/api/search?q={query}
+- Nearby: https://workfrom.vercel.app/api/geo/nearby?lat={lat}&lon={lon}&radius={km}
+
+## Data Freshness
+
+All spots are verified by the Workfrom Kigali team. Each spot page shows its
+last updated date. Community submissions are moderated before publication.
+
+## Contact
+
+hello@workfrom.rw
