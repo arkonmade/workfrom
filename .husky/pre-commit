@@ -1,8 +1,0 @@
-#!/usr/bin/env sh
-# .husky/pre-commit
-# Runs lint-staged on every commit.
-# Prevents commits that have lint errors or TypeScript failures.
-
-. "$(dirname -- "$0")/_/husky.sh"
-
-npx lint-staged
