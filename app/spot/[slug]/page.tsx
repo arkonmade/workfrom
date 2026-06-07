@@ -258,6 +258,19 @@ export default async function SpotPage({
                     </div>
                   </address>
                 </div>
+
+                <div className="spot-map" aria-label={`Map location of ${spot.name}`}>
+                  <iframe
+                    width="100%"
+                    height="380"
+                    loading="lazy"
+                    allowFullScreen
+                    title={`Map showing location of ${spot.name} in Kigali`}
+                    style={{ border: 0, borderRadius: 'var(--radius-lg)' }}
+                    src={`https://maps.google.com/maps?q=${spot.location.latitude},${spot.location.longitude}&z=15&output=embed`}
+                    referrerPolicy="no-referrer-when-downgrade"
+                  />
+                </div>
               </div>
 
               {/* RIGHT: Info + fact sheet + map */}
@@ -291,18 +304,6 @@ export default async function SpotPage({
                 <SpotFactSheet spot={spot} />
 
                 {/* Embedded Google Map */}
-                <div className="spot-map" aria-label={`Map location of ${spot.name}`}>
-                  <iframe
-                    width="100%"
-                    height="380"
-                    loading="lazy"
-                    allowFullScreen
-                    title={`Map showing location of ${spot.name} in Kigali`}
-                    style={{ border: 0, borderRadius: 'var(--radius-lg)' }}
-                    src={`https://maps.google.com/maps?q=${spot.location.latitude},${spot.location.longitude}&z=15&output=embed`}
-                    referrerPolicy="no-referrer-when-downgrade"
-                  />
-                </div>
               </div>
             </div>
           </div>
